@@ -9,13 +9,13 @@ const SERVICES = [
   {
     icon: Boxes,
     title: "Procurement Solutions",
-    body: "End-to-end buying managed by people who answer for the result — from requirement to delivered goods.",
+    body: "End-to-end buying managed by people who answer for the result - from requirement to delivered goods.",
     includes: ["Requirement scoping & specs", "Supplier shortlisting", "Order management & tracking"],
   },
   {
     icon: Globe2,
     title: "Global Sourcing",
-    body: "We find the right supplier in the right country — vetted on the ground, not pulled from a directory.",
+    body: "We find the right supplier in the right country - vetted on the ground, not pulled from a directory.",
     includes: ["Market & country selection", "Factory identification", "Physical verification & audits"],
   },
   {
@@ -39,7 +39,7 @@ const SERVICES = [
   {
     icon: ArrowLeftRight,
     title: "Trade Facilitation",
-    body: "Smooth movement of goods across borders — freight, customs and last-mile, without the surprises.",
+    body: "Smooth movement of goods across borders - freight, customs and last-mile, without the surprises.",
     includes: ["Freight & routing", "Customs clearance", "Last-mile delivery"],
   },
 ];
@@ -57,7 +57,7 @@ export function ServicesBody() {
         >
           <span className="kicker blue">// Capabilities</span>
           <p className="mt-4 text-[17px] leading-relaxed text-[var(--color-muted)]">
-            Six services, one accountable partner. Engage one or all — we plug into wherever your
+            Six services, one accountable partner. Engage one or all - we plug into wherever your
             supply chain needs ownership.
           </p>
         </motion.div>

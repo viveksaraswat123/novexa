@@ -5,7 +5,7 @@ import { Boxes, Globe2, Users, FileText, Network, ArrowLeftRight, ArrowRight } f
 
 const SERVICES = [
   { icon: Boxes, title: "Procurement Solutions", body: "End-to-end buying, managed by people who answer for the result." },
-  { icon: Globe2, title: "Global Sourcing", body: "Find the right supplier in the right country — vetted, not guessed." },
+  { icon: Globe2, title: "Global Sourcing", body: "Find the right supplier in the right country - vetted, not guessed." },
   { icon: Users, title: "Vendor Management", body: "One accountable point of contact across every supplier you use." },
   { icon: FileText, title: "Import–Export Consulting", body: "Duties, documentation and compliance, handled cleanly." },
   { icon: Network, title: "Supply Chain Support", body: "Visibility and control from purchase order to delivery." },
@@ -31,7 +31,7 @@ export function Services() {
             One accountable partner, across the whole chain.
           </h2>
           <p className="mt-4 max-w-[520px] text-[17px] leading-relaxed text-[var(--color-muted)]">
-            Most sourcing fails in the gaps — between finding a supplier and trusting them, between a
+            Most sourcing fails in the gaps - between finding a supplier and trusting them, between a
             quote and the landed cost. We close them.
           </p>
         </div>

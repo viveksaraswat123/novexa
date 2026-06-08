@@ -128,7 +128,7 @@ export function IndustryTabs() {
                 ))}
               </div>
               <p className="mt-6 text-[13.5px] leading-relaxed text-[rgba(159,182,214,.85)]">
-                Sourcing something not listed? We work across categories — tell us the product and
+                Sourcing something not listed? We work across categories - tell us the product and
                 target market.
               </p>
             </div>

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ShieldCheck, Eye, Crosshair, Handshake } from "lucide-react";
 
 const VALUES = [
-  { icon: ShieldCheck, t: "Accountability", d: "We own the outcome — not just the introduction." },
+  { icon: ShieldCheck, t: "Accountability", d: "We own the outcome -not just the introduction." },
   { icon: Eye, t: "Transparency", d: "Real landed costs, real inspection reports, no surprises." },
   { icon: Crosshair, t: "Precision", d: "Specs, samples and QC verified before you commit." },
   { icon: Handshake, t: "Partnership", d: "We operate as your team on the ground, long term." },
@@ -28,14 +28,20 @@ export function About() {
           <motion.div variants={reveal} custom={0} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }}>
             <span className="kicker blue">// Who We Are</span>
             <h2 className="heading mt-4 text-[clamp(28px,3.6vw,44px)] text-[var(--color-blue-deep)]">
-              We&apos;re the operations team behind your supply chain.
+              Building resilient supply chains through strategic sourcing and procurement excellence.
             </h2>
             <p className="mt-5 text-[17px] leading-relaxed text-[var(--color-muted)]">
-              Most sourcing goes wrong in the gaps — between finding a supplier and trusting them,
-              between a quoted price and the landed cost, between order placed and order delivered.
-              Novexa Global closes those gaps. We vet factories, verify quality, negotiate terms and
-              manage logistics, so you get the right product at the right price, on time.
-            </p>
+  Global sourcing is no longer just about finding manufacturers. It is about managing
+  supplier risk, controlling quality, optimizing procurement decisions, and ensuring
+  continuity across increasingly complex international supply chains.
+</p>
+
+<p className="mt-4 text-[17px] leading-relaxed text-[var(--color-muted)]">
+  Novexa Global helps businesses navigate these challenges through supplier qualification,
+  procurement governance, quality assurance, and end-to-end trade coordination. We provide
+  the visibility, control, and accountability organizations need to source confidently,
+  reduce operational risk, and build supply chains designed for long-term growth.
+</p>
 
             <div className="mt-9 grid grid-cols-2 gap-6 border-t border-[var(--color-line)] pt-8">
               <div>

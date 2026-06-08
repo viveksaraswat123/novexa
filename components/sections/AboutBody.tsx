@@ -17,7 +17,7 @@ const STATS = [
 ];
 
 const VALUES = [
-  { icon: ShieldCheck, t: "Accountability", d: "We own the outcome — not just the introduction." },
+  { icon: ShieldCheck, t: "Accountability", d: "We own the outcome - not just the introduction." },
   { icon: Eye, t: "Transparency", d: "Real landed costs, real inspection reports, no surprises." },
   { icon: Crosshair, t: "Precision", d: "Specs, samples and QC verified before you commit." },
   { icon: Handshake, t: "Partnership", d: "We operate as your team on the ground, long term." },
@@ -54,19 +54,19 @@ export function AboutBody() {
             <Block>
               <span className="kicker blue">// Our Story</span>
               <h2 className="heading mt-4 text-[clamp(26px,3.2vw,40px)] text-[var(--color-blue-deep)]">
-                Built to fix the trust gap in cross-border sourcing.
+                Helping businesses navigate the complexity of global trade with confidence.
               </h2>
               <div className="mt-5 space-y-4 text-[16.5px] leading-relaxed text-[var(--color-muted)]">
                 <p>
                   Novexa Global started with a simple observation: most businesses don&apos;t fail at
-                  sourcing because they can&apos;t find a supplier — they fail in the gaps. Between a
+                  sourcing because they can&apos;t find a supplier - they fail in the gaps. Between a
                   promising quote and the real landed cost. Between a sample and the production run.
                   Between &quot;order placed&quot; and &quot;order delivered.&quot;
                 </p>
                 <p>
                   We exist to close those gaps. We act as our clients&apos; operations team on the
-                  ground — vetting factories, verifying quality, negotiating terms and managing
-                  logistics — so sourcing globally feels as safe and controlled as buying locally.
+                  ground - vetting factories, verifying quality, negotiating terms and managing
+                  logistics - so sourcing globally feels as safe and controlled as buying locally.
                 </p>
               </div>
             </Block>
@@ -94,13 +94,13 @@ export function AboutBody() {
             <Block>
               <div className="kicker blue mb-3">Mission</div>
               <p className="text-[19px] leading-relaxed text-[var(--color-ink)]">
-                Make global sourcing as reliable as buying from down the street.
+               Enable organizations to build resilient, transparent, and scalable global supply chains through trusted sourcing and procurement expertise.
               </p>
             </Block>
             <Block i={1}>
               <div className="kicker blue mb-3">Vision</div>
               <p className="text-[19px] leading-relaxed text-[var(--color-ink)]">
-                A world where any business, of any size, can source globally with total confidence.
+                Become the most trusted strategic sourcing and procurement partner for businesses operating across international markets.
               </p>
             </Block>
           </div>
@@ -158,7 +158,7 @@ export function AboutBody() {
           <Block>
             <span className="kicker">// Global Network</span>
             <h2 className="heading mt-4 max-w-[640px] text-[clamp(26px,3.2vw,40px)] text-white">
-              People, not just contacts, in the markets that matter.
+              A trusted sourcing network across key global manufacturing regions.
             </h2>
           </Block>
           <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">

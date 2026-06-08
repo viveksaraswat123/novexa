@@ -41,7 +41,7 @@ export function ContactCTA() {
           Tell us what you need to source.
         </h2>
         <p className="mx-auto mb-8 max-w-[480px] text-[17px] leading-relaxed text-[rgba(233,238,247,.72)]">
-          Get a tailored sourcing plan — suppliers, indicative pricing and timelines — for your
+          Get a tailored sourcing plan - suppliers, indicative pricing and timelines - for your
           product. We reply within one business day.
         </p>
 

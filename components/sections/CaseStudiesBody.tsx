@@ -9,8 +9,8 @@ const FEATURED = {
   tag: "Electronics · UAE",
   metric: "−22%",
   metricLabel: "landed cost",
-  title: "Cut landed cost 22% on a 12-SKU electronics order — with QC the buyer finally trusted.",
-  body: "A UAE importer was juggling three unreliable suppliers and absorbing quality failures on arrival. We consolidated sourcing into one verified corridor, ran pre-shipment inspections on every batch, and renegotiated terms — cutting cost while raising on-time delivery to 98%.",
+  title: "Cut landed cost 22% on a 12-SKU electronics order - with QC the buyer finally trusted.",
+  body: "A UAE importer was juggling three unreliable suppliers and absorbing quality failures on arrival. We consolidated sourcing into one verified corridor, ran pre-shipment inspections on every batch, and renegotiated terms - cutting cost while raising on-time delivery to 98%.",
   stats: [
     ["−22%", "Landed cost"],
     ["98%", "On-time delivery"],
@@ -128,7 +128,7 @@ export function CaseStudiesBody() {
 
         <Reveal i={2}>
           <p className="mt-10 max-w-[520px] font-[family-name:var(--font-mono)] text-[12px] leading-relaxed tracking-[0.04em] text-[var(--color-muted)]">
-            Figures shown are illustrative placeholders — replace with the client&apos;s real, verified
+            Figures shown are illustrative placeholders - replace with the client&apos;s real, verified
             outcomes before launch.
           </p>
         </Reveal>
