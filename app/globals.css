@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* ============================================================
+   NOVEXA GLOBAL — design tokens (Tailwind v4 @theme)
+   Fonts are wired to the next/font CSS variables set in layout.tsx
+   ============================================================ */
+@theme {
+  --color-blue: #234b85;
+  --color-blue-deep: #16315a;
+  --color-blue-int: #3a66a8;
+  --color-blue-100: #e7eef7;
+
+  --color-orange: #f39a1e;
+  --color-orange-deep: #d9820e;
+
+  --color-navy: #0a1628;
+  --color-navy-2: #0e1d36;
+  --color-navy-3: #15294a;
+
+  --color-off: #f7f8fa;
+  --color-line: #e2e6ed;
+  --color-ink: #0c1322;
+  --color-muted: #5b6477;
+
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-off);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--color-orange); color: #fff; }
+
+/* shared primitives ----------------------------------------- */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-orange);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.kicker.blue { color: var(--color-blue-int); }
+.kicker::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.heading { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.06; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
