@@ -12,10 +12,8 @@ const REGIONS = ["India", "China", "Other Asia", "Middle East", "Europe", "Ameri
 const VOLUMES = ["Sample / trial", "1 container", "Multiple / recurring", "Not sure"];
 const TIMELINES = ["ASAP", "1–3 months", "3–6 months", "Exploring"];
 
-// TODO: replace with the client's real WhatsApp number
-const WHATSAPP = "https://wa.me/910000000000?text=" + encodeURIComponent("Hi Novexa, I'd like to discuss sourcing for ");
-// TODO: replace with the client's real office location
-const MAP_SRC = "https://www.google.com/maps?q=Connaught+Place,+New+Delhi&output=embed";
+const WHATSAPP = "https://wa.me/919818747929?text=" + encodeURIComponent("Hi Novexa, I'd like to discuss branding and marketing solutions for ");
+const MAP_SRC = "https://www.google.com/maps?q=B-321,+Plot+No-4,+Logix+Technova,+Sector-132,+Noida-201304&output=embed";
 
 type Data = {
   service: string;
@@ -212,15 +210,15 @@ export function ContactBody() {
           <div className="rounded-3xl border border-[var(--color-line)] bg-white p-7">
             <span className="kicker blue">// Direct</span>
             <div className="mt-5 space-y-4">
-              <a href="mailto:hello@novexa-global.in" className="flex items-center gap-3 text-[15px] text-[var(--color-ink)] hover:text-[var(--color-blue)]">
-                <Mail className="h-[18px] w-[18px] text-[var(--color-blue-int)]" strokeWidth={1.7} /> hello@novexa-global.in
+              <a href="mailto:marketing@novexa-global.in" className="flex items-center gap-3 text-[15px] text-[var(--color-ink)] hover:text-[var(--color-blue)]">
+                <Mail className="h-[18px] w-[18px] text-[var(--color-blue-int)]" strokeWidth={1.7} /> marketing@novexa-global.in
               </a>
-              <a href="tel:+910000000000" className="flex items-center gap-3 text-[15px] text-[var(--color-ink)] hover:text-[var(--color-blue)]">
-                <Phone className="h-[18px] w-[18px] text-[var(--color-blue-int)]" strokeWidth={1.7} /> +91 00000 00000
+              <a href="tel:+919818747929" className="flex items-center gap-3 text-[15px] text-[var(--color-ink)] hover:text-[var(--color-blue)]">
+                <Phone className="h-[18px] w-[18px] text-[var(--color-blue-int)]" strokeWidth={1.7} /> +91 9818747929
               </a>
               <div className="flex items-start gap-3 text-[15px] text-[var(--color-muted)]">
                 <MapPin className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--color-blue-int)]" strokeWidth={1.7} />
-                [Office address], India
+                B-321, Plot No-4, Logix Technova, Sector-132, Noida-201304
               </div>
             </div>
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={`${buttonVariants({ variant: "primary" })} mt-6 w-full`}>

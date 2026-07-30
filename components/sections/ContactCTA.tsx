@@ -7,8 +7,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { Magnetic } from "@/components/ui/Magnetic";
 
 const WHATSAPP =
-  "https://wa.me/910000000000?text=" +
-  encodeURIComponent("Hi Novexa, I'd like to discuss sourcing for ");
+  "https://wa.me/919818747929?text=" +
+  encodeURIComponent("Hi Novexa, I'd like to discuss branding and marketing solutions for ");
 
 export function ContactCTA() {
   return (

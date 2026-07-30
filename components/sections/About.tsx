@@ -1,83 +1,66 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ShieldCheck, Eye, Crosshair, Handshake } from "lucide-react";
+import { motion, useInView } from "framer-motion";
+import { Lightbulb, Printer, Target } from "lucide-react";
+import { useRef } from "react";
 
-const VALUES = [
-  { icon: ShieldCheck, t: "Accountability", d: "We own the outcome -not just the introduction." },
-  { icon: Eye, t: "Transparency", d: "Real landed costs, real inspection reports, no surprises." },
-  { icon: Crosshair, t: "Precision", d: "Specs, samples and QC verified before you commit." },
-  { icon: Handshake, t: "Partnership", d: "We operate as your team on the ground, long term." },
+const values = [
+  { icon: Lightbulb, title: "Innovate", description: "Creative ideas that deliver" },
+  { icon: Printer, title: "Execute", description: "Precision in every detail" },
+  { icon: Target, title: "Excel", description: "Exceeding client expectations" },
 ];
 
-const reveal = {
-  hidden: { opacity: 0, y: 20 },
-  show: (i: number) => ({
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] as const },
-  }),
+    transition: { staggerChildren: 0.07 },
+  },
 };
 
-export function About() {
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
+export default function About() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+
   return (
-    <section id="about" className="py-[clamp(72px,11vw,140px)]">
-      <div className="mx-auto max-w-[1200px] px-7">
-        <div className="grid items-start gap-14 lg:grid-cols-2">
-          {/* narrative */}
-          <motion.div variants={reveal} custom={0} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }}>
-            <span className="kicker blue">// Who We Are</span>
-            <h2 className="heading mt-4 text-[clamp(28px,3.6vw,44px)] text-[var(--color-blue-deep)]">
-              Building resilient supply chains through strategic sourcing and procurement excellence.
-            </h2>
-            <p className="mt-5 text-[17px] leading-relaxed text-[var(--color-muted)]">
-  Global sourcing is no longer just about finding manufacturers. It is about managing
-  supplier risk, controlling quality, optimizing procurement decisions, and ensuring
-  continuity across increasingly complex international supply chains.
-</p>
-
-<p className="mt-4 text-[17px] leading-relaxed text-[var(--color-muted)]">
-  Novexa Global helps businesses navigate these challenges through supplier qualification,
-  procurement governance, quality assurance, and end-to-end trade coordination. We provide
-  the visibility, control, and accountability organizations need to source confidently,
-  reduce operational risk, and build supply chains designed for long-term growth.
-</p>
-
-            <div className="mt-9 grid grid-cols-2 gap-6 border-t border-[var(--color-line)] pt-8">
-              <div>
-                <div className="kicker blue mb-2">Mission</div>
-                <p className="text-[15px] leading-relaxed text-[var(--color-ink)]">
-                  Make global sourcing as reliable as buying from down the street.
-                </p>
+    <section id="about" className="bg-[#060c18] py-24 text-white">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div ref={ref} className="space-y-10">
+          <motion.div initial="hidden" animate={isInView ? "visible" : "hidden"} variants={containerVariants} className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <motion.div variants={itemVariants} className="max-w-2xl">
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// About Us</p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white md:text-4xl">ABOUT US</h2>
+              <p className="mt-5 text-lg leading-8 text-[#8a9ab5]">
+                We are a leading provider of branding, printing, retail branding, POSM manufacturing, corporate gifting, promotional products and event activation solutions.
+              </p>
+              <p className="mt-4 text-lg leading-8 text-[#8a9ab5]">
+                We help businesses enhance their brand visibility through innovative, high-quality and cost-effective marketing solutions across India.
+              </p>
+            </motion.div>
+            <motion.div variants={itemVariants} className="rounded-2xl border border-[#1a2a42] bg-[#0b1628] p-6 sm:p-8">
+              <div className="space-y-4">
+                {values.map(({ icon: Icon, title, description }) => (
+                  <div key={title} className="flex items-center gap-4 rounded-xl border border-[#1a2a42] bg-[#0f1e36] px-4 py-4">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1e3a5f] text-[#f97316]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-white">{title}</h3>
+                      <p className="text-sm text-[#8a9ab5]">{description}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div>
-                <div className="kicker blue mb-2">Vision</div>
-                <p className="text-[15px] leading-relaxed text-[var(--color-ink)]">
-                  A world where any business, of any size, can source globally with confidence.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* values */}
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-60px" }}
-            className="grid grid-cols-1 gap-[14px] sm:grid-cols-2"
-          >
-            {VALUES.map(({ icon: Icon, t, d }, i) => (
-              <motion.div
-                key={t}
-                variants={reveal}
-                custom={i}
-                className="rounded-2xl border border-[var(--color-line)] bg-white p-6 transition-shadow duration-300 hover:shadow-[0_18px_44px_rgba(16,49,90,.10)]"
-              >
-                <Icon className="h-6 w-6 text-[var(--color-orange)]" strokeWidth={1.6} />
-                <h3 className="heading mt-4 text-[17px] text-[var(--color-blue-deep)]">{t}</h3>
-                <p className="mt-2 text-[14px] leading-[1.5] text-[var(--color-muted)]">{d}</p>
-              </motion.div>
-            ))}
+            </motion.div>
           </motion.div>
         </div>
       </div>
