@@ -1,16 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Phone, MessageCircle, MapPin, Check, ArrowRight, ArrowLeft } from "lucide-react";
+import { Mail, Phone, MessageCircle, MapPin, Check, ArrowRight, ArrowLeft, Sparkles, Clock3 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const SERVICES = ["Global Sourcing", "Procurement", "Import–Export", "Supply Chain", "Vendor Mgmt", "Not sure yet"];
-const REGIONS = ["India", "China", "Other Asia", "Middle East", "Europe", "Americas"];
-const VOLUMES = ["Sample / trial", "1 container", "Multiple / recurring", "Not sure"];
-const TIMELINES = ["ASAP", "1–3 months", "3–6 months", "Exploring"];
+const SERVICES = ["Branding", "Printing", "POSM", "Corporate Gifting", "Events & Activations", "Not sure yet"];
+const REGIONS = ["Delhi NCR", "North India", "Pan India", "International", "Not sure"];
+const VOLUMES = ["Small campaign", "Mid-size rollout", "Large-scale execution", "Not sure"];
+const TIMELINES = ["ASAP", "1–2 weeks", "2–4 weeks", "Exploring"];
 
 const WHATSAPP = "https://wa.me/919818747929?text=" + encodeURIComponent("Hi Novexa, I'd like to discuss branding and marketing solutions for ");
 const MAP_SRC = "https://www.google.com/maps?q=B-321,+Plot+No-4,+Logix+Technova,+Sector-132,+Noida-201304&output=embed";
@@ -35,8 +35,8 @@ function Chip({ label, active, onClick }: { label: string; active: boolean; onCl
       className={[
         "rounded-full border px-4 py-2.5 text-[14px] font-medium transition-all duration-200",
         active
-          ? "border-[var(--color-blue)] bg-[var(--color-blue)] text-white"
-          : "border-[var(--color-line)] bg-white text-[var(--color-muted)] hover:border-[var(--color-blue-int)] hover:text-[var(--color-ink)]",
+          ? "border-[#f97316] bg-[#f97316] text-white shadow-[0_8px_18px_rgba(249,115,22,0.2)]"
+          : "border-[#e6ebf3] bg-white text-[#5b6477] hover:border-[#1e3a5f] hover:text-[#0a1628]",
       ].join(" ")}
     >
       {label}
@@ -45,7 +45,7 @@ function Chip({ label, active, onClick }: { label: string; active: boolean; onCl
 }
 
 const inputCls =
-  "h-12 w-full rounded-xl border border-[var(--color-line)] bg-white px-4 text-[15px] text-[var(--color-ink)] outline-none transition-colors placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-blue-int)] focus:ring-2 focus:ring-[var(--color-blue-int)]/30";
+  "h-12 w-full rounded-xl border border-[#e6ebf3] bg-[#f8f9fb] px-4 text-[15px] text-[#0a1628] outline-none transition-all placeholder:text-[#5b6477]/70 focus:border-[#1e3a5f] focus:bg-white focus:ring-2 focus:ring-[#1e3a5f]/15";
 
 export function ContactBody() {
   const [step, setStep] = useState(0);
@@ -55,6 +55,11 @@ export function ContactBody() {
 
   const canNext = step === 0 ? !!data.service : step === 1 ? !!data.region : true;
   const canSend = !!data.name && /\S+@\S+\.\S+/.test(data.email);
+  const progressLabel = useMemo(() => {
+    if (step === 0) return "Tell us where to begin";
+    if (step === 1) return "Share the scale";
+    return "Add your details";
+  }, [step]);
 
   async function submit() {
     // Wire this to the FastAPI backend, e.g.:
@@ -65,10 +70,10 @@ export function ContactBody() {
   }
 
   return (
-    <main className="py-[clamp(56px,8vw,110px)]">
+    <main className="bg-[#f8f9fb] py-[clamp(56px,8vw,110px)]">
       <div className="mx-auto grid max-w-[1200px] gap-[18px] px-7 lg:grid-cols-[1.25fr_.85fr]">
         {/* ---------- form ---------- */}
-        <div className="rounded-3xl border border-[var(--color-line)] bg-white p-7 sm:p-10">
+        <div className="rounded-[28px] border border-[#e6ebf3] bg-white p-7 shadow-[0_20px_55px_rgba(10,22,40,0.06)] sm:p-10">
           {sent ? (
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="py-10 text-center">
               <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[var(--color-blue-100)] text-[var(--color-blue)]">
@@ -85,14 +90,14 @@ export function ContactBody() {
           ) : (
             <>
               {/* progress */}
-              <div className="mb-7">
-                <div className="flex items-center justify-between font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.12em] text-[var(--color-muted)]">
+              <div className="mb-7 rounded-2xl border border-[#e6ebf3] bg-[#f8f9fb] p-4">
+                <div className="flex items-center justify-between font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.12em] text-[#5b6477]">
                   <span>Step {step + 1} of 3</span>
-                  <span>~40 seconds</span>
+                  <span>{progressLabel}</span>
                 </div>
-                <div className="mt-2 h-[3px] overflow-hidden rounded-full bg-[var(--color-line)]">
+                <div className="mt-3 h-[3px] overflow-hidden rounded-full bg-[#e6ebf3]">
                   <motion.div
-                    className="h-full bg-gradient-to-r from-[var(--color-blue-int)] to-[var(--color-orange)]"
+                    className="h-full bg-gradient-to-r from-[#1e3a5f] via-[#234b85] to-[#f97316]"
                     animate={{ width: `${((step + 1) / 3) * 100}%` }}
                     transition={{ duration: 0.4, ease }}
                   />
@@ -109,7 +114,11 @@ export function ContactBody() {
                 >
                   {step === 0 && (
                     <div>
-                      <h2 className="heading text-[22px] text-[var(--color-blue-deep)]">What do you need help with?</h2>
+                      <div className="flex items-center gap-2 text-[#4a7fa5]">
+                        <Sparkles className="h-4 w-4" />
+                        <span className="text-sm font-semibold uppercase tracking-[0.2em]">Start here</span>
+                      </div>
+                      <h2 className="heading mt-2 text-[22px] text-[#0a1628]">What do you need help with?</h2>
                       <div className="mt-5 flex flex-wrap gap-2">
                         {SERVICES.map((s) => (
                           <Chip key={s} label={s} active={data.service === s} onClick={() => set("service", s)} />
@@ -130,7 +139,11 @@ export function ContactBody() {
                   {step === 1 && (
                     <div className="space-y-7">
                       <div>
-                        <h2 className="heading text-[22px] text-[var(--color-blue-deep)]">Where and how much?</h2>
+                        <div className="flex items-center gap-2 text-[#4a7fa5]">
+                        <Clock3 className="h-4 w-4" />
+                        <span className="text-sm font-semibold uppercase tracking-[0.2em]">Execution planning</span>
+                      </div>
+                      <h2 className="heading mt-2 text-[22px] text-[#0a1628]">Where and how much?</h2>
                         <label className="mt-5 block text-[13px] font-medium text-[var(--color-muted)]">Target market / origin</label>
                         <div className="mt-2 flex flex-wrap gap-2">
                           {REGIONS.map((r) => (
@@ -159,7 +172,11 @@ export function ContactBody() {
 
                   {step === 2 && (
                     <div>
-                      <h2 className="heading text-[22px] text-[var(--color-blue-deep)]">Where should we send your plan?</h2>
+                      <div className="flex items-center gap-2 text-[#4a7fa5]">
+                        <Mail className="h-4 w-4" />
+                        <span className="text-sm font-semibold uppercase tracking-[0.2em]">Your details</span>
+                      </div>
+                      <h2 className="heading mt-2 text-[22px] text-[#0a1628]">Where should we send your plan?</h2>
                       <div className="mt-5 grid gap-3 sm:grid-cols-2">
                         <input className={inputCls} placeholder="Full name *" value={data.name} onChange={(e) => set("name", e.target.value)} />
                         <input className={inputCls} placeholder="Company" value={data.company} onChange={(e) => set("company", e.target.value)} />
@@ -175,7 +192,7 @@ export function ContactBody() {
               </AnimatePresence>
 
               {/* controls */}
-              <div className="mt-8 flex items-center justify-between border-t border-[var(--color-line)] pt-6">
+              <div className="mt-8 flex items-center justify-between border-t border-[#e6ebf3] pt-6">
                 <button
                   onClick={() => setStep((s) => Math.max(0, s - 1))}
                   className={`inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--color-muted)] transition-colors hover:text-[var(--color-ink)] ${step === 0 ? "invisible" : ""}`}
@@ -207,17 +224,19 @@ export function ContactBody() {
 
         {/* ---------- info + map ---------- */}
         <div className="flex flex-col gap-[18px]">
-          <div className="rounded-3xl border border-[var(--color-line)] bg-white p-7">
-            <span className="kicker blue">// Direct</span>
-            <div className="mt-5 space-y-4">
-              <a href="mailto:marketing@novexa-global.in" className="flex items-center gap-3 text-[15px] text-[var(--color-ink)] hover:text-[var(--color-blue)]">
-                <Mail className="h-[18px] w-[18px] text-[var(--color-blue-int)]" strokeWidth={1.7} /> marketing@novexa-global.in
+          <div className="rounded-[28px] border border-[#e6ebf3] bg-[#0b1628] p-7 text-white shadow-[0_20px_55px_rgba(10,22,40,0.1)]">
+            <span className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Direct</span>
+            <h3 className="mt-3 text-2xl font-semibold text-white">Let&apos;s build your brand together.</h3>
+            <p className="mt-3 text-sm leading-7 text-[#8a9ab5]">From concept to execution, our team helps you turn ideas into visible, memorable brand experiences.</p>
+            <div className="mt-6 space-y-3">
+              <a href="mailto:marketing@novexa-global.in" className="flex items-center gap-3 rounded-xl border border-[#1a2a42] bg-[#0f1e36] px-4 py-3 text-[15px] text-[#f8f9fb] transition hover:border-[#2a4a6e]">
+                <Mail className="h-[18px] w-[18px] text-[#f97316]" strokeWidth={1.7} /> marketing@novexa-global.in
               </a>
-              <a href="tel:+919818747929" className="flex items-center gap-3 text-[15px] text-[var(--color-ink)] hover:text-[var(--color-blue)]">
-                <Phone className="h-[18px] w-[18px] text-[var(--color-blue-int)]" strokeWidth={1.7} /> +91 9818747929
+              <a href="tel:+919818747929" className="flex items-center gap-3 rounded-xl border border-[#1a2a42] bg-[#0f1e36] px-4 py-3 text-[15px] text-[#f8f9fb] transition hover:border-[#2a4a6e]">
+                <Phone className="h-[18px] w-[18px] text-[#f97316]" strokeWidth={1.7} /> +91 9818747929
               </a>
-              <div className="flex items-start gap-3 text-[15px] text-[var(--color-muted)]">
-                <MapPin className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--color-blue-int)]" strokeWidth={1.7} />
+              <div className="flex items-start gap-3 rounded-xl border border-[#1a2a42] bg-[#0f1e36] px-4 py-3 text-[15px] text-[#8a9ab5]">
+                <MapPin className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#f97316]" strokeWidth={1.7} />
                 B-321, Plot No-4, Logix Technova, Sector-132, Noida-201304
               </div>
             </div>
@@ -226,13 +245,13 @@ export function ContactBody() {
             </a>
           </div>
 
-          <div className="overflow-hidden rounded-3xl border border-[var(--color-line)] bg-white">
+          <div className="overflow-hidden rounded-[28px] border border-[#e6ebf3] bg-white shadow-[0_20px_55px_rgba(10,22,40,0.06)]">
             <iframe
               title="Novexa Global office location"
               src={MAP_SRC}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-[260px] w-full border-0 grayscale-[.2]"
+              className="h-[280px] w-full border-0 grayscale-[.2]"
             />
           </div>
         </div>

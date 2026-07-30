@@ -9,7 +9,7 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 export const metadata: Metadata = {
   title: "Case Studies",
   description:
-    "Sourcing outcomes we can put numbers on — landed-cost reductions, on-time delivery, supplier consolidation and clean customs across electronics, textiles, industrial and automotive.",
+    "Sourcing outcomes we can put numbers on - landed-cost reductions, on-time delivery, supplier consolidation and clean customs across electronics, textiles, industrial and automotive.",
 };
 
 export default function CaseStudiesPage() {
@@ -19,7 +19,7 @@ export default function CaseStudiesPage() {
       <PageHero
         kicker="// Case Studies"
         title="Outcomes we can put numbers on."
-        subtitle="Selected work across sectors and regions — each led by the metric that mattered to the client."
+        subtitle="Selected work across sectors and regions - each led by the metric that mattered to the client."
       />
       <CaseStudiesBody />
       <ContactCTA />

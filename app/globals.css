@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   NOVEXA GLOBAL — design tokens (Tailwind v4 @theme)
+   NOVEXA GLOBAL - design tokens (Tailwind v4 @theme)
    Fonts are wired to the next/font CSS variables set in layout.tsx
    ============================================================ */
 @theme {

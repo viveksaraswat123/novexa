@@ -68,7 +68,7 @@ export default function Clients() {
                 Trusted by India&apos;s Leading Brands.
               </h2>
               <p className="mt-4 text-base leading-7 text-[#8a9ab5] md:text-lg">
-                From FMCG giants to media houses — our work speaks across industries.
+                From FMCG giants to media houses - our work speaks across industries.
               </p>
             </div>
 

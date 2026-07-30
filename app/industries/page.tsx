@@ -9,7 +9,7 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Category-specific sourcing for manufacturing, electronics, consumer goods, industrial equipment, textiles and automotive — each with its own suppliers, standards and failure points.",
+    "Category-specific sourcing for manufacturing, electronics, consumer goods, industrial equipment, textiles and automotive - each with its own suppliers, standards and failure points.",
 };
 
 export default function IndustriesPage() {

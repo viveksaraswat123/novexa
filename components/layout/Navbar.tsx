@@ -31,35 +31,37 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 flex items-center justify-between transition-all duration-300",
         scrolled
-          ? "border-b border-[var(--color-line)] bg-[rgba(247,248,250,.72)] px-7 py-3 backdrop-blur-xl"
+          ? "border-b border-[#e6ebf3] bg-[rgba(248,249,251,0.86)] px-7 py-3 backdrop-blur-xl"
           : "border-b border-transparent px-7 py-[18px]"
       )}
     >
-     <Link href="/" className="flex items-center gap-[14px]">
-  <span
-    className="h-[50px] w-[50px] rounded-[12px] shadow-[0_2px_12px_rgba(35,75,133,.4)]"
-    style={{
-      background:
-        "conic-gradient(from 140deg at 60% 40%, var(--color-blue) 0 55%, var(--color-orange) 55% 100%)",
-    }}
-  />
-  <span
-    className={cn(
-      "font-[family-name:var(--font-display)] text-[28px] font-semibold tracking-tight transition-colors",
-      scrolled ? "text-[var(--color-ink)]" : "text-white"
-    )}
-  >
-    Novexa Global
-  </span>
-</Link>
+      <Link href="/" className="group flex items-center gap-3 rounded-full px-2 py-2 transition-all duration-300 hover:bg-white/10">
+        <span
+          className={cn(
+            "font-[family-name:var(--font-display)] text-[24px] font-black tracking-[-0.03em] text-white transition-transform duration-300 sm:text-[26px]",
+            scrolled ? "text-[#0a1628]" : "text-white"
+          )}
+          style={{ fontFamily: "'Geist', ui-sans-serif, system-ui, sans-serif" }}
+        >
+          Novexa
+        </span>
+        <span
+          className={cn(
+            "font-[family-name:var(--font-display)] text-[24px] font-black tracking-[-0.03em] transition-transform duration-300 sm:text-[26px]",
+            scrolled ? "text-[#0a1628]" : "text-white"
+          )}
+        >
+          Global
+        </span>
+      </Link>
       <div className="hidden items-center gap-[30px] md:flex">
         {LINKS.map(([label, href]) => (
           <Link
             key={href}
             href={href}
             className={cn(
-              "text-[14.5px] font-medium transition-colors",
-              scrolled ? "text-[var(--color-muted)] hover:text-[var(--color-ink)]" : "text-white/75 hover:text-white"
+              "text-[14.5px] font-medium transition-all duration-200",
+              scrolled ? "text-[#5b6477] hover:text-[#0a1628]" : "text-white/75 hover:text-white"
             )}
           >
             {label}

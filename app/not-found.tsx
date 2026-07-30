@@ -7,7 +7,7 @@ export default function NotFound() {
     <div className="flex min-h-screen flex-col bg-[var(--color-navy)]">
       <main className="flex flex-1 flex-col items-center justify-center px-7 text-center">
         <p className="font-[family-name:var(--font-mono)] text-[11.5px] uppercase tracking-[0.18em] text-[var(--color-orange)]">
-          404 — Page not found
+          404 - Page not found
         </p>
         <h1 className="heading mt-5 text-[clamp(36px,6vw,76px)] text-white">
           You&apos;ve left the network.

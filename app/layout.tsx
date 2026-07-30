@@ -11,11 +11,11 @@ const SITE = "https://novexa-global.in";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Novexa Global — Global Sourcing, Procurement & Trade",
+    default: "Novexa Global - Global Sourcing, Procurement & Trade",
     template: "%s · Novexa Global",
   },
   description:
-    "Novexa Global connects businesses to vetted suppliers and manufacturers across 18+ countries — sourcing, quality verification, negotiation and delivery, managed end to end.",
+    "Novexa Global connects businesses to vetted suppliers and manufacturers across 18+ countries - sourcing, quality verification, negotiation and delivery, managed end to end.",
   keywords: [
     "global sourcing",
     "procurement company India",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE,
     siteName: "Novexa Global",
-    title: "Novexa Global — Global Sourcing, Procurement & Trade",
+    title: "Novexa Global - Global Sourcing, Procurement & Trade",
     description:
       "Source products, verify suppliers, negotiate confidently and scale internationally with a sourcing partner that owns the outcome.",
   },
