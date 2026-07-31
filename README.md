@@ -69,3 +69,6 @@ npx shadcn@latest add dialog accordion sheet tabs
 - Each page exports `metadata` (title, description) for SEO.
 - `sitemap.ts` covers all routes including service/industry sub-pages.
 - `not-found.tsx` is a styled on-brand 404.
+
+
+currently version 3 is running
