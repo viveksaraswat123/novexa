@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useMemo, useRef, useState, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useInView } from "framer-motion";
 import * as THREE from "three";
@@ -303,6 +303,18 @@ export default function Globe() {
   const mouseRef = useRef<MouseState>(null);
   const inView = useInView(wrapRef);
   const mobile = typeof window !== "undefined" && window.innerWidth < 768;
+  const [webglSupported, setWebglSupported] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const c = document.createElement("canvas");
+      const ctx = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+      setWebglSupported(!!ctx);
+    } catch (e) {
+      setWebglSupported(false);
+    }
+  }, []);
 
   const onMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     const el = wrapRef.current;
@@ -319,11 +331,13 @@ export default function Globe() {
   return (
     <div
       ref={wrapRef}
-      className="absolute right-[-12%] top-1/2 h-[90%] w-[65%] -translate-y-1/2"
+      className="relative h-full w-full"
       onPointerMove={onMove}
       onPointerLeave={() => (mouseRef.current = null)}
     >
       <Canvas
+        className="h-full w-full"
+        style={{ position: "absolute", inset: 0 }}
         frameloop={inView ? "always" : "never"}
         dpr={[1, mobile ? 1.5 : 2]}
         camera={{ position: [0, 20, 420], fov: 34 , near: 1, far: 2000 }}
@@ -343,6 +357,12 @@ export default function Globe() {
         </div>
         <div data-stat className="mt-1 font-[family-name:var(--font-mono)] text-[11px] text-[#9fb6d6]" />
       </div>
+
+      {webglSupported === false && (
+        <div className="absolute inset-0 flex items-center justify-center bg-[var(--color-navy)] text-sm text-[#8a9ab5]">
+          3D preview unavailable in this browser
+        </div>
+      )}
     </div>
   );
 }

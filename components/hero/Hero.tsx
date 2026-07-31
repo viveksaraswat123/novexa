@@ -3,7 +3,8 @@
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 import { Magnetic } from "@/components/ui/Magnetic";
 
 // WebGL must never run on the server
@@ -29,86 +30,51 @@ const TRUST = [
 
 export function Hero() {
   return (
-    <header className="relative h-screen min-h-[660px] overflow-hidden bg-[var(--color-navy)]">
-      {/* ambient glow BEHIND the canvas (shows through the transparent WebGL bg) */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(56% 56% at 70% 42%, rgba(35,75,133,.22), transparent 72%)" }}
-      />
+    <header className="relative min-h-screen overflow-hidden bg-[#060c18]">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(249,115,22,0.12),_transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(35,75,133,0.25),_transparent_30%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,_rgba(6,12,24,0.92)_0%,_rgba(6,12,24,0.6)_40%,_transparent_65%),linear-gradient(180deg,_rgba(6,12,24,0.5)_0%,_transparent_25%,_transparent_60%,_rgba(6,12,24,0.95)_100%)]" />
 
-      <Globe />
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1400px] items-center px-5 py-28 sm:px-8 lg:px-12">
+        <div className="grid w-full items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-6 xl:grid-cols-[1fr_1.1fr]">
+          <motion.div initial="hidden" animate="show" className="relative z-10 space-y-7 sm:space-y-8">
+            <motion.div variants={fade} className="max-w-xl" custom={0}>
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.32em] text-[#4a7fa5]">
+                // Executing Ideas · Expanding Brands
+              </span>
+              <h1 className="mt-5 text-[clamp(34px,7vw,72px)] font-black leading-[0.98] text-white sm:mt-6 sm:leading-[0.95]">
+                Connecting businesses to <span className="text-[#f97316]">global supply networks.</span>
+              </h1>
+              <p className="mt-4 max-w-[520px] text-[15px] leading-7 text-[#8a9ab5] sm:mt-5 sm:text-base sm:leading-8">
+                Source products, verify suppliers, negotiate confidently, and scale internationally with a partner that owns the outcome from concept to delivery.
+              </p>
+            </motion.div>
 
-      {/* darkening for text legibility ONLY - left + edges, leaves the globe clear */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(10,22,40,.80) 0%, rgba(10,22,40,.32) 38%, transparent 56%), linear-gradient(180deg, rgba(10,22,40,.35) 0%, transparent 22%, transparent 60%, rgba(10,22,40,.90) 100%)",
-        }}
-      />
-
-      <div className="pointer-events-none absolute inset-0 z-[3] flex items-center pt-20">
-        <div className="mx-auto w-full max-w-[1200px] px-7">
-          <div className="pointer-events-auto max-w-[620px]">
-            <motion.span custom={0} variants={fade} initial="hidden" animate="show" className="kicker">
-              Global Sourcing &amp; Trade
-            </motion.span>
-
-            <motion.h1
-              custom={1}
-              variants={fade}
-              initial="hidden"
-              animate="show"
-              className="heading mt-[18px] mb-5 text-white"
-              style={{ fontSize: "clamp(40px,5vw,68px)" }}
-            >
-              Connecting businesses to{" "}
-              <span className="text-[var(--color-orange)]">global supply networks.</span>
-            </motion.h1>
-
-            <motion.p
-              custom={2}
-              variants={fade}
-              initial="hidden"
-              animate="show"
-              className="mb-[30px] max-w-[480px] text-[clamp(16px,1.4vw,18.5px)] leading-relaxed text-[rgba(233,238,247,.74)]"
-            >
-              Source products, verify suppliers, negotiate confidently, and scale internationally -
-              with a sourcing partner that owns the outcome end to end.
-            </motion.p>
-
-            <motion.div custom={3} variants={fade} initial="hidden" animate="show" className="flex flex-wrap gap-3">
+            <motion.div variants={fade} custom={1} className="flex flex-wrap gap-3">
               <Magnetic>
-                <Button className="group">
-                  Get a Sourcing Plan
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </Button>
+                <Link href="/contact" className="group rounded-full bg-[#f97316] px-6 py-3 text-sm font-semibold text-white shadow-[0_18px_50px_rgba(249,115,22,0.22)] transition hover:bg-[#ea580c]">
+                  Get a Free Quote
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
               </Magnetic>
-              <a href="#reach" className={buttonVariants({ variant: "ghost" })}>
-                Explore Our Network
+              <a href="/services" className={buttonVariants({ variant: "ghost" }) + " rounded-full px-6 py-3 text-sm font-semibold text-white/90 border-white/20 hover:border-[#f97316] hover:text-white"}>
+                Explore Our Services
               </a>
             </motion.div>
 
-            <motion.div custom={4} variants={fade} initial="hidden" animate="show" className="mt-[38px] flex flex-wrap gap-[26px]">
+            <motion.div variants={fade} custom={2} className="grid grid-cols-3 gap-3 sm:gap-4">
               {TRUST.map(([n, l]) => (
-                <div key={l} className="flex flex-col gap-[3px]">
-                  <b className="tnum font-[family-name:var(--font-display)] text-[28px] font-bold text-white">{n}</b>
-                  <span className="text-sm text-[rgba(159,182,214,.85)]">{l}</span>
+                <div key={l} className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xl sm:rounded-3xl sm:p-5">
+                  <p className="text-2xl font-black text-white sm:text-3xl">{n}</p>
+                  <p className="mt-1.5 text-[10px] uppercase leading-tight tracking-[0.2em] text-[#8a9ab5] sm:mt-2 sm:text-sm sm:tracking-[0.24em]">{l}</p>
                 </div>
               ))}
             </motion.div>
+          </motion.div>
+
+          <div className="relative -mx-5 h-[340px] w-[calc(100%+2.5rem)] sm:-mx-8 sm:h-[440px] sm:w-[calc(100%+4rem)] lg:mx-0 lg:h-[620px] lg:w-full lg:translate-x-[6%] xl:h-[700px] xl:translate-x-[10%]">
+            <Globe />
           </div>
         </div>
-      </div>
-
-      {/* scroll cue */}
-      <div className="absolute bottom-[26px] left-1/2 z-[3] flex -translate-x-1/2 flex-col items-center gap-2 font-[family-name:var(--font-mono)] text-[11px] tracking-[0.2em] text-[rgba(159,182,214,.7)]">
-        <span>SCROLL</span>
-        <motion.span
-          className="h-[34px] w-px origin-top bg-gradient-to-b from-[var(--color-orange)] to-transparent"
-          animate={{ scaleY: [0.2, 1, 0.2] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: [0.22, 1, 0.36, 1] }}
-        />
       </div>
     </header>
   );
