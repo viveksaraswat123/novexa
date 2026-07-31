@@ -23,9 +23,9 @@ const fade = {
 };
 
 const TRUST = [
-  ["5+", "Countries served"],
-  ["100+", "Vetted suppliers"],
-  ["96%", "On-time delivery"],
+  ["12+", "Years executing"],
+  ["500+", "Projects delivered"],
+  ["25+", "States covered"],
 ];
 
 export function Hero() {
@@ -42,10 +42,10 @@ export function Hero() {
                 // Executing Ideas · Expanding Brands
               </span>
               <h1 className="mt-5 text-[clamp(34px,7vw,72px)] font-black leading-[0.98] text-white sm:mt-6 sm:leading-[0.95]">
-                Connecting businesses to <span className="text-[#f97316]">global supply networks.</span>
+                We turn your brand into <span className="text-[#f97316]">something people remember.</span>
               </h1>
               <p className="mt-4 max-w-[520px] text-[15px] leading-7 text-[#8a9ab5] sm:mt-5 sm:text-base sm:leading-8">
-                Source products, verify suppliers, negotiate confidently, and scale internationally with a partner that owns the outcome from concept to delivery.
+                Branding, printing, POSM manufacturing, corporate gifting and event activations - one partner that owns execution from concept to install, PAN India.
               </p>
             </motion.div>
 

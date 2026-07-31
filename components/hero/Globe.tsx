@@ -8,11 +8,11 @@ import * as THREE from "three";
 /* ---------- data ---------- */
 type Hub = { name: string; lat: number; lon: number; stat: string };
 const HUBS: Hub[] = [
-  { name: "India", lat: 22.5, lon: 78.9, stat: "₹420 Cr sourced · 90+ suppliers" },
-  { name: "China", lat: 31.2, lon: 121.5, stat: "Largest sourcing corridor" },
-  { name: "UAE", lat: 25.2, lon: 55.3, stat: "Re-export & logistics hub" },
-  { name: "Germany", lat: 50.1, lon: 8.7, stat: "Precision & industrial goods" },
-  { name: "USA", lat: 40.7, lon: -74.0, stat: "Primary buyer market" },
+  { name: "Delhi NCR", lat: 28.6, lon: 77.2, stat: "HQ · production & client servicing" },
+  { name: "Mumbai", lat: 19.1, lon: 72.9, stat: "Retail & media activations" },
+  { name: "Bengaluru", lat: 12.97, lon: 77.6, stat: "Corporate gifting & events" },
+  { name: "Ahmedabad", lat: 23.0, lon: 72.6, stat: "POSM manufacturing partners" },
+  { name: "Kolkata", lat: 22.6, lon: 88.4, stat: "Eastern region rollout" },
 ];
 const ARCS: [number, number][] = [[0, 1], [0, 2], [0, 3], [1, 4], [2, 3]];
 

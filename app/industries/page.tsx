@@ -9,7 +9,7 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Category-specific sourcing for manufacturing, electronics, consumer goods, industrial equipment, textiles and automotive - each with its own suppliers, standards and failure points.",
+    "Sector-specific branding, POSM and activation experience across media, BFSI, consumer durables, fintech, agriculture and retail - each with its own rollout playbook.",
 };
 
 export default function IndustriesPage() {
@@ -18,8 +18,8 @@ export default function IndustriesPage() {
       <Navbar />
       <PageHero
         kicker="// Industries"
-        title="Category expertise, not generic sourcing."
-        subtitle="Every sector has its own suppliers, standards and failure points. Pick yours to see how we source for it specifically."
+        title="Sector expertise, not generic branding."
+        subtitle="Every industry has its own rollout speed, compliance needs and finish standards. Pick yours to see how we execute for it specifically."
       />
       <IndustryTabs />
       <ContactCTA />

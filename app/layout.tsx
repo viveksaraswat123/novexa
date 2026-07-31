@@ -11,28 +11,28 @@ const SITE = "https://novexa-global.in";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Novexa Global - Global Sourcing, Procurement & Trade",
+    default: "Novexa Global - Branding, Printing & POSM Solutions",
     template: "%s · Novexa Global",
   },
   description:
-    "Novexa Global connects businesses to vetted suppliers and manufacturers across 18+ countries - sourcing, quality verification, negotiation and delivery, managed end to end.",
+    "Novexa Global is a PAN-India branding, printing and POSM partner - retail branding, display manufacturing, corporate gifting and event activations, executed end to end for brands like Kohler, Adani and NDTV.",
   keywords: [
-    "global sourcing",
-    "procurement company India",
-    "import export consulting",
-    "supply chain support",
-    "sourcing agent India",
-    "vendor management",
+    "branding agency India",
+    "POSM manufacturer India",
+    "retail branding company",
+    "printing solutions India",
+    "corporate gifting company",
+    "event activation agency",
   ],
   openGraph: {
     type: "website",
     url: SITE,
     siteName: "Novexa Global",
-    title: "Novexa Global - Global Sourcing, Procurement & Trade",
+    title: "Novexa Global - Branding, Printing & POSM Solutions",
     description:
-      "Source products, verify suppliers, negotiate confidently and scale internationally with a sourcing partner that owns the outcome.",
+      "Retail branding, printing, POSM manufacturing, corporate gifting and event activations - executed end to end, PAN India.",
   },
-  twitter: { card: "summary_large_image", title: "Novexa Global", description: "Connecting businesses to global supply networks." },
+  twitter: { card: "summary_large_image", title: "Novexa Global", description: "Executing ideas. Expanding brands." },
   robots: { index: true, follow: true },
   alternates: { canonical: SITE },
 };
@@ -42,8 +42,8 @@ const orgJsonLd = {
   "@type": "Organization",
   name: "Novexa Global Pvt Ltd",
   url: SITE,
-  description: "International sourcing, procurement, import-export and supply chain solutions.",
-  areaServed: "Worldwide",
+  description: "Branding, printing, POSM manufacturing, corporate gifting and event activation solutions across India.",
+  areaServed: "India",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

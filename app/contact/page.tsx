@@ -8,7 +8,7 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Tell us what you need to source. Get a tailored sourcing plan - suppliers, indicative pricing and timelines - within one business day.",
+    "Tell us what you need to build. Get a tailored plan - scope, timeline and indicative pricing - within one business day.",
 };
 
 export default function ContactPage() {
@@ -17,8 +17,8 @@ export default function ContactPage() {
       <Navbar />
       <PageHero
         kicker="// Get In Touch"
-        title="Tell us what you need to source."
-        subtitle="Share your requirement and a sourcing specialist will get back within one business day. Prefer to talk now? Message us on WhatsApp."
+        title="Tell us what you need to build."
+        subtitle="Share your requirement and our team will get back within one business day. Prefer to talk now? Message us on WhatsApp."
       />
       <ContactBody />
       <Footer />

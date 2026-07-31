@@ -1,46 +1,46 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Boxes, Globe2, Users, FileText, Network, ArrowLeftRight, Check } from "lucide-react";
+import { Store, Layers, Printer, Gift, PartyPopper, LayoutGrid, Check } from "lucide-react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const SERVICES = [
   {
-    icon: Boxes,
-    title: "Procurement Solutions",
-    body: "End-to-end buying managed by people who answer for the result - from requirement to delivered goods.",
-    includes: ["Requirement scoping & specs", "Supplier shortlisting", "Order management & tracking"],
+    icon: Store,
+    title: "Retail & Store Branding",
+    body: "Office, showroom, mall and vehicle branding that puts your identity in front of the people who matter.",
+    includes: ["Office & reception branding", "Showroom & mall branding", "Wall graphics & glass branding"],
   },
   {
-    icon: Globe2,
-    title: "Global Sourcing",
-    body: "We find the right supplier in the right country - vetted on the ground, not pulled from a directory.",
-    includes: ["Market & country selection", "Factory identification", "Physical verification & audits"],
+    icon: LayoutGrid,
+    title: "POSM Manufacturing",
+    body: "In-house design and manufacturing of point-of-sale materials, built to spec and shipped ready to install.",
+    includes: ["Counter-top & floor display units", "Acrylic, metal & MDF displays", "Standees, canopies & racks"],
   },
   {
-    icon: Users,
-    title: "Vendor Management",
-    body: "One accountable point of contact across every supplier you work with, with performance held to account.",
-    includes: ["Single relationship owner", "Performance scorecards", "Issue resolution & escalation"],
+    icon: Printer,
+    title: "Printing Solutions",
+    body: "Brochures to packaging - premium print production with consistent quality at any volume.",
+    includes: ["Brochures, flyers & catalogues", "Stickers, labels & packaging", "Visiting cards & promo material"],
   },
   {
-    icon: FileText,
-    title: "Import–Export Consulting",
-    body: "Duties, documentation and compliance handled cleanly, so customs is never the thing that derails a shipment.",
-    includes: ["Landed-cost modelling", "Documentation & HS codes", "Regulatory compliance"],
+    icon: PartyPopper,
+    title: "Events & Activations",
+    body: "Product launches, road shows and mall activations planned and executed end to end.",
+    includes: ["Product launches", "Road shows & mall activations", "Exhibition stalls & corporate events"],
   },
   {
-    icon: Network,
-    title: "Supply Chain Support",
-    body: "Visibility and control from purchase order to delivery, with the leverage to fix problems before they reach you.",
-    includes: ["Production monitoring", "Quality control & inspection", "Logistics coordination"],
+    icon: Gift,
+    title: "Corporate Gifting",
+    body: "Premium, branded gifting that leaves a lasting impression on clients, partners and teams.",
+    includes: ["Custom-branded merchandise", "Festive & milestone gifting", "Employee & client recognition"],
   },
   {
-    icon: ArrowLeftRight,
-    title: "Trade Facilitation",
-    body: "Smooth movement of goods across borders - freight, customs and last-mile, without the surprises.",
-    includes: ["Freight & routing", "Customs clearance", "Last-mile delivery"],
+    icon: Layers,
+    title: "Custom Display Units",
+    body: "Bespoke display and fixture design for brands that need something off the standard catalogue.",
+    includes: ["Concept design & prototyping", "Material selection & fabrication", "PAN-India installation"],
   },
 ];
 
@@ -58,7 +58,7 @@ export function ServicesBody() {
           <span className="kicker blue">// Capabilities</span>
           <p className="mt-4 text-[17px] leading-relaxed text-[var(--color-muted)]">
             Six services, one accountable partner. Engage one or all - we plug into wherever your
-            supply chain needs ownership.
+            brand needs execution.
           </p>
         </motion.div>
 

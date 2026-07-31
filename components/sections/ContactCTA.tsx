@@ -38,17 +38,17 @@ export function ContactCTA() {
       >
         <span className="kicker">// Start a Conversation</span>
         <h2 className="heading mx-auto mt-[18px] mb-[18px] max-w-[760px] text-[clamp(30px,4.4vw,52px)] text-white">
-          Tell us what you need to source.
+          Tell us what you need to build.
         </h2>
         <p className="mx-auto mb-8 max-w-[480px] text-[17px] leading-relaxed text-[rgba(233,238,247,.72)]">
-          Get a tailored sourcing plan - suppliers, indicative pricing and timelines - for your
-          product. We reply within one business day.
+          Get a tailored plan - scope, indicative pricing and timelines - for your brand. We reply
+          within one business day.
         </p>
 
         <div className="flex flex-wrap justify-center gap-3">
           <Magnetic>
             <Link href="/contact" className={`${buttonVariants({ variant: "primary" })} group`}>
-              Get a Sourcing Plan
+              Get a Free Quote
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </Magnetic>

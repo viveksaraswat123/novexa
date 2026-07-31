@@ -69,7 +69,7 @@ export function Navbar() {
         ))}
         <Magnetic strength={0.25}>
           <Link href="/contact" className={buttonVariants({ variant: "primary", size: "sm" })}>
-            Get a Sourcing Plan
+            Get a Free Quote
           </Link>
         </Magnetic>
       </div>
@@ -97,7 +97,7 @@ export function Navbar() {
                 </Link>
               ))}
               <Link href="/contact" onClick={() => setOpen(false)} className={buttonVariants({ variant: "primary" }) + " mt-2 w-full"}>
-                Get a Sourcing Plan
+                Get a Free Quote
               </Link>
             </div>
           </motion.div>

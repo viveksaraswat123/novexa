@@ -9,7 +9,7 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 export const metadata: Metadata = {
   title: "Case Studies",
   description:
-    "Sourcing outcomes we can put numbers on - landed-cost reductions, on-time delivery, supplier consolidation and clean customs across electronics, textiles, industrial and automotive.",
+    "Brands we've delivered for - retail branding, POSM, printing, corporate gifting and event activations for Kohler, Adani, NDTV, Muthoot Group and more.",
 };
 
 export default function CaseStudiesPage() {
@@ -18,8 +18,8 @@ export default function CaseStudiesPage() {
       <Navbar />
       <PageHero
         kicker="// Case Studies"
-        title="Outcomes we can put numbers on."
-        subtitle="Selected work across sectors and regions - each led by the metric that mattered to the client."
+        title="Brands that trust us to execute."
+        subtitle="A selection of the work we've delivered across branding, printing, POSM, corporate gifting and event activations."
       />
       <CaseStudiesBody />
       <ContactCTA />

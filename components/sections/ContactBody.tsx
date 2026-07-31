@@ -81,7 +81,7 @@ export function ContactBody() {
               </div>
               <h2 className="heading mt-6 text-[24px] text-[var(--color-blue-deep)]">Request received.</h2>
               <p className="mx-auto mt-3 max-w-[380px] text-[15px] leading-relaxed text-[var(--color-muted)]">
-                A sourcing specialist will get back to you within one business day. Want to talk now?
+                Our team will get back to you within one business day. Want to talk now?
               </p>
               <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={`${buttonVariants({ variant: "primary" })} mt-6`}>
                 <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
@@ -125,11 +125,11 @@ export function ContactBody() {
                         ))}
                       </div>
                       <label className="mt-7 block text-[13px] font-medium text-[var(--color-muted)]">
-                        What are you sourcing? (optional)
+                        What are you looking to build? (optional)
                       </label>
                       <input
                         className={`${inputCls} mt-2`}
-                        placeholder="e.g. PCB assemblies, cotton apparel, CNC parts…"
+                        placeholder="e.g. retail branding, POSM units, event activation…"
                         value={data.product}
                         onChange={(e) => set("product", e.target.value)}
                       />
@@ -144,7 +144,7 @@ export function ContactBody() {
                         <span className="text-sm font-semibold uppercase tracking-[0.2em]">Execution planning</span>
                       </div>
                       <h2 className="heading mt-2 text-[22px] text-[#0a1628]">Where and how much?</h2>
-                        <label className="mt-5 block text-[13px] font-medium text-[var(--color-muted)]">Target market / origin</label>
+                        <label className="mt-5 block text-[13px] font-medium text-[var(--color-muted)]">Rollout region</label>
                         <div className="mt-2 flex flex-wrap gap-2">
                           {REGIONS.map((r) => (
                             <Chip key={r} label={r} active={data.region === r} onClick={() => set("region", r)} />
@@ -214,7 +214,7 @@ export function ContactBody() {
                     onClick={submit}
                     className={`${buttonVariants({ variant: "primary" })} disabled:cursor-not-allowed disabled:opacity-40`}
                   >
-                    Get my Sourcing Plan <ArrowRight className="h-4 w-4" />
+                    Get my Plan <ArrowRight className="h-4 w-4" />
                   </button>
                 )}
               </div>

@@ -9,7 +9,7 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Procurement, global sourcing, vendor management, import-export consulting, supply chain support and trade facilitation - one accountable partner across the whole chain.",
+    "Retail branding, POSM manufacturing, printing, events & activations, corporate gifting and custom display units - one accountable partner across the whole build.",
 };
 
 export default function ServicesPage() {
@@ -18,8 +18,8 @@ export default function ServicesPage() {
       <Navbar />
       <PageHero
         kicker="// Services"
-        title="One accountable partner, across the whole chain."
-        subtitle="Most sourcing fails in the gaps. Our services exist to close them - engage one, or hand us the entire flow from requirement to delivery."
+        title="One accountable partner, across the whole build."
+        subtitle="From concept to install, our services exist to remove the handoffs - engage one, or hand us the entire brand execution."
       />
       <ServicesBody />
       <ContactCTA />

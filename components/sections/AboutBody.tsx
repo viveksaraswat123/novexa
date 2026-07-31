@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ShieldCheck, Eye, Crosshair, Handshake } from "lucide-react";
+import { Lightbulb, Cog, Target } from "lucide-react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const reveal = {
@@ -11,29 +11,22 @@ const reveal = {
 
 const STATS = [
   ["12+", "Years operating"],
-  ["18+", "Countries served"],
-  ["200+", "Vetted suppliers"],
-  ["340+", "Projects delivered"],
+  ["500+", "Projects delivered"],
+  ["25+", "States covered"],
+  ["10+", "Marquee clients"],
 ];
 
 const VALUES = [
-  { icon: ShieldCheck, t: "Accountability", d: "We own the outcome - not just the introduction." },
-  { icon: Eye, t: "Transparency", d: "Real landed costs, real inspection reports, no surprises." },
-  { icon: Crosshair, t: "Precision", d: "Specs, samples and QC verified before you commit." },
-  { icon: Handshake, t: "Partnership", d: "We operate as your team on the ground, long term." },
-];
-
-const LEADERS = [
-  { initials: "AK", name: "[Founder Name]", role: "Founder & CEO", bio: "15+ years in cross-border sourcing and trade operations across Asia and the Gulf." },
-  { initials: "RS", name: "[Name]", role: "Head of Sourcing", bio: "Leads supplier vetting, factory audits and quality assurance." },
-  { initials: "MP", name: "[Name]", role: "Head of Trade & Logistics", bio: "Owns documentation, compliance and end-to-end delivery." },
+  { icon: Lightbulb, t: "Innovate", d: "Creative ideas that deliver, not just decorate." },
+  { icon: Cog, t: "Execute", d: "Precision in every detail, from design to install." },
+  { icon: Target, t: "Excel", d: "Exceeding client expectations, every rollout." },
 ];
 
 const REGIONS = [
-  { region: "Asia", places: "India · China · Vietnam · Bangladesh" },
-  { region: "Middle East", places: "UAE · Saudi Arabia · Qatar" },
-  { region: "Europe", places: "Germany · Netherlands · Poland" },
-  { region: "Americas", places: "USA · Mexico · Brazil" },
+  { region: "North", places: "Delhi NCR · Punjab · Haryana · UP" },
+  { region: "West", places: "Maharashtra · Gujarat · Rajasthan" },
+  { region: "South", places: "Karnataka · Tamil Nadu · Telangana" },
+  { region: "East", places: "West Bengal · Odisha · Bihar" },
 ];
 
 function Block({ children, i = 0 }: { children: React.ReactNode; i?: number }) {
@@ -54,19 +47,20 @@ export function AboutBody() {
             <Block>
               <span className="kicker blue">// Our Story</span>
               <h2 className="heading mt-4 text-[clamp(26px,3.2vw,40px)] text-[var(--color-blue-deep)]">
-                Helping businesses navigate the complexity of global trade with confidence.
+                A leading provider of branding, printing and POSM solutions across India.
               </h2>
               <div className="mt-5 space-y-4 text-[16.5px] leading-relaxed text-[var(--color-muted)]">
                 <p>
-                  Novexa Global started with a simple observation: most businesses don&apos;t fail at
-                  sourcing because they can&apos;t find a supplier - they fail in the gaps. Between a
-                  promising quote and the real landed cost. Between a sample and the production run.
-                  Between &quot;order placed&quot; and &quot;order delivered.&quot;
+                  Novexa Global is a branding, printing, retail branding, POSM manufacturing,
+                  corporate gifting, promotional products and event activation company. We started
+                  with a simple observation: brands don&apos;t lose visibility because the idea was
+                  weak - they lose it in execution. Between a design and a finished display. Between
+                  a brief and a nationwide rollout.
                 </p>
                 <p>
-                  We exist to close those gaps. We act as our clients&apos; operations team on the
-                  ground - vetting factories, verifying quality, negotiating terms and managing
-                  logistics - so sourcing globally feels as safe and controlled as buying locally.
+                  We exist to close that gap. We help businesses enhance their brand visibility
+                  through innovative, high-quality and cost-effective marketing solutions - designed,
+                  manufactured and installed by one accountable team, PAN India.
                 </p>
               </div>
             </Block>
@@ -92,15 +86,17 @@ export function AboutBody() {
         <div className="mx-auto max-w-[1200px] px-7">
           <div className="grid gap-10 md:grid-cols-2">
             <Block>
-              <div className="kicker blue mb-3">Mission</div>
+              <div className="kicker blue mb-3">Vision</div>
               <p className="text-[19px] leading-relaxed text-[var(--color-ink)]">
-               Enable organizations to build resilient, transparent, and scalable global supply chains through trusted sourcing and procurement expertise.
+                To become India&apos;s most trusted branding and marketing solutions company by
+                delivering innovative and customer-focused services.
               </p>
             </Block>
             <Block i={1}>
-              <div className="kicker blue mb-3">Vision</div>
+              <div className="kicker blue mb-3">Mission</div>
               <p className="text-[19px] leading-relaxed text-[var(--color-ink)]">
-                Become the most trusted strategic sourcing and procurement partner for businesses operating across international markets.
+                Deliver premium quality solutions, ensure timely execution, build long-term client
+                relationships and create impactful brand experiences.
               </p>
             </Block>
           </div>
@@ -109,7 +105,7 @@ export function AboutBody() {
             <Block>
               <span className="kicker blue">// What We Stand For</span>
             </Block>
-            <div className="mt-6 grid grid-cols-1 gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-6 grid grid-cols-1 gap-[14px] sm:grid-cols-3">
               {VALUES.map(({ icon: Icon, t, d }, i) => (
                 <Block key={t} i={i}>
                   <div className="h-full rounded-2xl border border-[var(--color-line)] bg-[var(--color-off)] p-6">
@@ -124,41 +120,13 @@ export function AboutBody() {
         </div>
       </section>
 
-      {/* leadership */}
-      <section className="py-[clamp(64px,9vw,120px)]">
-        <div className="mx-auto max-w-[1200px] px-7">
-          <Block>
-            <span className="kicker blue">// Leadership</span>
-            <h2 className="heading mt-4 text-[clamp(26px,3.2vw,40px)] text-[var(--color-blue-deep)]">
-              People who answer for the result.
-            </h2>
-          </Block>
-          <div className="mt-10 grid grid-cols-1 gap-[18px] md:grid-cols-3">
-            {LEADERS.map((l, i) => (
-              <Block key={l.role} i={i}>
-                <div className="rounded-2xl border border-[var(--color-line)] bg-white p-7">
-                  <div className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-[var(--color-blue)] to-[var(--color-blue-int)] font-[family-name:var(--font-display)] text-lg font-semibold text-white">
-                    {l.initials}
-                  </div>
-                  <h3 className="heading mt-5 text-[18px] text-[var(--color-blue-deep)]">{l.name}</h3>
-                  <div className="font-[family-name:var(--font-mono)] text-[11.5px] uppercase tracking-[0.1em] text-[var(--color-orange-deep)]">
-                    {l.role}
-                  </div>
-                  <p className="mt-3 text-[14.5px] leading-[1.55] text-[var(--color-muted)]">{l.bio}</p>
-                </div>
-              </Block>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* global network */}
+      {/* PAN-India reach */}
       <section className="bg-[var(--color-navy-2)] py-[clamp(64px,9vw,120px)] text-white">
         <div className="mx-auto max-w-[1200px] px-7">
           <Block>
-            <span className="kicker">// Global Network</span>
+            <span className="kicker">// PAN India Reach</span>
             <h2 className="heading mt-4 max-w-[640px] text-[clamp(26px,3.2vw,40px)] text-white">
-              A trusted sourcing network across key global manufacturing regions.
+              Execution capability across every major region in India.
             </h2>
           </Block>
           <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">

@@ -10,7 +10,7 @@ export default function NotFound() {
           404 - Page not found
         </p>
         <h1 className="heading mt-5 text-[clamp(36px,6vw,76px)] text-white">
-          You&apos;ve left the network.
+          This page doesn&apos;t exist.
         </h1>
         <p className="mt-5 max-w-[420px] text-[16.5px] leading-relaxed text-[rgba(233,238,247,.7)]">
           The page you&apos;re looking for doesn&apos;t exist or was moved. Let&apos;s get you back
@@ -21,7 +21,7 @@ export default function NotFound() {
             Back to Home
           </Link>
           <Link href="/contact" className={buttonVariants({ variant: "ghost" })}>
-            Get a Sourcing Plan
+            Get a Free Quote
           </Link>
         </div>
       </main>

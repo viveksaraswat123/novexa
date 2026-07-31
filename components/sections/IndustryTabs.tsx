@@ -2,52 +2,52 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Factory, Cpu, ShoppingBag, Cog, Shirt, Car, ArrowUpRight } from "lucide-react";
+import { Tv, Landmark, ShoppingBag, Home, Wheat, Wallet, ArrowUpRight } from "lucide-react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const INDUSTRIES = [
   {
-    icon: Factory,
-    name: "Manufacturing",
-    overview: "Raw materials, components and finished goods sourced to spec, at volume, with quality you can audit.",
-    challenges: ["Inconsistent material quality", "Capacity & lead-time risk", "Opaque true cost"],
-    categories: ["Metals & alloys", "Plastics & polymers", "OEM components", "Sub-assemblies"],
+    icon: Tv,
+    name: "Media & Broadcasting",
+    overview: "Studio, event and corporate branding for broadcasters and media houses that need to move fast without compromising finish.",
+    challenges: ["Tight production timelines", "Multi-city consistency", "High-visibility standards"],
+    categories: ["Studio & set branding", "Event signage", "Corporate gifting", "Promotional collateral"],
   },
   {
-    icon: Cpu,
-    name: "Electronics",
-    overview: "Components and finished electronics with rigorous QC and IP-aware supplier selection.",
-    challenges: ["Counterfeit components", "Certification & compliance", "Rapid spec changes"],
-    categories: ["PCBs & components", "Consumer electronics", "Cables & connectors", "Enclosures"],
+    icon: Landmark,
+    name: "BFSI",
+    overview: "Branch and office branding, promotional merchandise and event support for banks, NBFCs and financial services.",
+    challenges: ["Compliance-safe branding", "PAN-India rollout consistency", "Fast branch turnarounds"],
+    categories: ["Branch branding", "Corporate gifting", "POSM & standees", "Employee recognition kits"],
+  },
+  {
+    icon: Home,
+    name: "Sanitaryware & Consumer Durables",
+    overview: "Showroom and retail branding, plus display units that hold up to daily footfall and handling.",
+    challenges: ["Durable in-store displays", "Showroom brand consistency", "Multi-city dealer rollout"],
+    categories: ["Showroom branding", "Display racks & units", "Dealer branding kits", "Product signage"],
+  },
+  {
+    icon: Wallet,
+    name: "Fintech",
+    overview: "Fast-moving promotional and activation support for fintech brands scaling acquisition on the ground.",
+    challenges: ["Rapid campaign turnaround", "City-by-city activation", "On-brand at scale"],
+    categories: ["Mall & road show activations", "Promotional merchandise", "POSM & standees", "Corporate events"],
+  },
+  {
+    icon: Wheat,
+    name: "Agriculture & Industrial",
+    overview: "Dealer and distributor branding for agri and industrial brands with a wide, dispersed network.",
+    challenges: ["Wide dealer network coverage", "Durable outdoor branding", "Consistent regional rollout"],
+    categories: ["Dealer signage", "Outdoor & vehicle branding", "Canopies & standees", "Promotional material"],
   },
   {
     icon: ShoppingBag,
-    name: "Consumer Goods",
-    overview: "Fast-moving and durable consumer products sourced for margin, quality and on-shelf reliability.",
-    challenges: ["MOQ vs. cash flow", "Packaging & branding", "Seasonal timing"],
-    categories: ["Home & kitchen", "Personal care", "Packaging", "Promotional goods"],
-  },
-  {
-    icon: Cog,
-    name: "Industrial Equipment",
-    overview: "Heavy and precision equipment sourced with verification, documentation and safe logistics.",
-    challenges: ["Technical verification", "Spare-part continuity", "Heavy freight & customs"],
-    categories: ["Machinery", "Tooling", "Spare parts", "Safety equipment"],
-  },
-  {
-    icon: Shirt,
-    name: "Textiles",
-    overview: "Fabrics and garments sourced across leading textile corridors with sampling and QC built in.",
-    challenges: ["Fabric & color consistency", "Ethical compliance", "Sampling cycles"],
-    categories: ["Apparel", "Home textiles", "Fabrics & yarns", "Accessories"],
-  },
-  {
-    icon: Car,
-    name: "Automotive",
-    overview: "Aftermarket and OEM automotive parts sourced to standard, with traceability end to end.",
-    challenges: ["Standards & certification", "Fitment accuracy", "Traceability"],
-    categories: ["Aftermarket parts", "Components", "Accessories", "Lubricants & fluids"],
+    name: "Retail & FMCG",
+    overview: "In-store branding and POSM built to convert footfall, from single outlets to national chains.",
+    challenges: ["On-shelf visibility", "Rollout speed at scale", "Consistent quality across vendors"],
+    categories: ["In-store POSM", "Retail branding", "Packaging & labels", "Promotional products"],
   },
 ];
 
@@ -128,8 +128,8 @@ export function IndustryTabs() {
                 ))}
               </div>
               <p className="mt-6 text-[13.5px] leading-relaxed text-[rgba(159,182,214,.85)]">
-                Sourcing something not listed? We work across categories - tell us the product and
-                target market.
+                Don&apos;t see your sector? We work across categories - tell us what you need branded
+                and where.
               </p>
             </div>
           </motion.div>
