@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Lightbulb, Cog, Target } from "lucide-react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -66,17 +67,27 @@ export function AboutBody() {
             </Block>
 
             <Block i={1}>
-              <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-line)]">
-                {STATS.map(([n, l]) => (
-                  <div key={l} className="bg-white p-7">
-                    <div className="tnum heading text-[clamp(28px,3vw,38px)] text-[var(--color-blue)]">{n}</div>
-                    <div className="mt-2 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.1em] text-[var(--color-muted)]">
-                      {l}
-                    </div>
-                  </div>
-                ))}
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--color-line)]">
+                <Image
+                  src="/about/office-1.jpg"
+                  alt="Novexa Global office - Logix Technova, Noida"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
               </div>
             </Block>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-line)]">
+            {STATS.map(([n, l]) => (
+              <div key={l} className="bg-white p-7">
+                <div className="tnum heading text-[clamp(28px,3vw,38px)] text-[var(--color-blue)]">{n}</div>
+                <div className="mt-2 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                  {l}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -116,6 +127,35 @@ export function AboutBody() {
                 </Block>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* our office */}
+      <section className="py-[clamp(64px,9vw,120px)]">
+        <div className="mx-auto max-w-[1200px] px-7">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
+            <Block>
+              <span className="kicker blue">// Our Office</span>
+              <h2 className="heading mt-4 text-[clamp(24px,3vw,36px)] text-[var(--color-blue-deep)]">
+                Headquartered in Logix Technova, Noida.
+              </h2>
+              <p className="mt-4 max-w-[420px] text-[16px] leading-relaxed text-[var(--color-muted)]">
+                B-321, Plot No-4, Logix Technova, Sector-132, Noida-201304 - our production and
+                client servicing hub for PAN-India rollouts.
+              </p>
+            </Block>
+            <Block i={1}>
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[var(--color-line)]">
+                <Image
+                  src="/about/office-2.jpg"
+                  alt="Novexa Global office building"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  className="object-cover"
+                />
+              </div>
+            </Block>
           </div>
         </div>
       </section>

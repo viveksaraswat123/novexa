@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -36,23 +37,14 @@ export function Navbar() {
       )}
     >
       <Link href="/" className="group flex items-center gap-3 rounded-full px-2 py-2 transition-all duration-300 hover:bg-white/10">
-        <span
+        <div
           className={cn(
-            "font-[family-name:var(--font-display)] text-[24px] font-black tracking-[-0.03em] text-white transition-transform duration-300 sm:text-[26px]",
-            scrolled ? "text-[#0a1628]" : "text-white"
-          )}
-          style={{ fontFamily: "'Geist', ui-sans-serif, system-ui, sans-serif" }}
-        >
-          Novexa
-        </span>
-        <span
-          className={cn(
-            "font-[family-name:var(--font-display)] text-[24px] font-black tracking-[-0.03em] transition-transform duration-300 sm:text-[26px]",
-            scrolled ? "text-[#0a1628]" : "text-white"
+            "rounded-xl px-3 py-1.5 transition-all duration-300",
+            scrolled ? "bg-transparent" : "bg-white/95 shadow-[0_2px_10px_rgba(0,0,0,0.15)]"
           )}
         >
-          Global
-        </span>
+          <Image src="/novexa-logo.png" alt="Novexa Global" width={180} height={45} className="h-[26px] w-auto sm:h-[30px]" priority />
+        </div>
       </Link>
       <div className="hidden items-center gap-[30px] md:flex">
         {LINKS.map(([label, href]) => (
