@@ -6,15 +6,15 @@ import { useRef } from "react";
 
 const services = [
   { icon: ShoppingCart, title: "POSM Solutions" },
-  { icon: Store, title: "Retail Branding" },
-  { icon: Building2, title: "Indoor Branding" },
-  { icon: MonitorPlay, title: "Outdoor Branding" },
-  { icon: ShoppingBag, title: "Store Branding" },
+  { icon: Printer, title: "Printing & Packaging" },
+  { icon: Building2, title: "Retail, Indoor & Outdoor Branding" },
+  { icon: MonitorPlay, title: "Custom Display Units" },
+  { icon: ShoppingBag, title: "Influencer Marketing & Campaigns" },
+  { icon: LayoutGrid, title: "Event & Campaign Activations" },
+  { icon: Printer, title: "Brand Partnerships & Collaborations" },
+  { icon: UsersRound, title: "Social Strategy & Content Creation" },
+  { icon: Megaphone, title: "Online Reputation Management (ORM)" },
   { icon: Gift, title: "Corporate Gifting" },
-  { icon: Printer, title: "Printing Solutions" },
-  { icon: UsersRound, title: "Events & Activations" },
-  { icon: Megaphone, title: "Promotional Products" },
-  { icon: LayoutGrid, title: "Custom Display Units" },
 ];
 
 const containerVariants = {

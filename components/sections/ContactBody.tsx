@@ -9,8 +9,9 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 const SERVICES = ["Branding", "Printing", "POSM", "Corporate Gifting", "Events & Activations", "Not sure yet"];
 const REGIONS = ["Delhi NCR", "North India", "Pan India", "International", "Not sure"];
-const VOLUMES = ["Small campaign", "Mid-size rollout", "Large-scale execution", "Not sure"];
+const VOLUMES = ["0-100", "500-1000", "1000-5000", "5000-20000", "Custom"];
 const TIMELINES = ["ASAP", "1–2 weeks", "2–4 weeks", "Exploring"];
+const MAX_SPEC_WORDS = 200;
 
 const WHATSAPP = "https://wa.me/919818747929?text=" + encodeURIComponent("Hi Novexa, I'd like to discuss branding and marketing solutions for ");
 const MAP_SRC = "https://www.google.com/maps?q=B-321,+Plot+No-4,+Logix+Technova,+Sector-132,+Noida-201304&output=embed";
@@ -19,14 +20,33 @@ type Data = {
   service: string;
   product: string;
   region: string;
+  specs: string;
   volume: string;
+  customVolume: string;
   timeline: string;
   name: string;
   company: string;
   email: string;
   phone: string;
 };
-const EMPTY: Data = { service: "", product: "", region: "", volume: "", timeline: "", name: "", company: "", email: "", phone: "" };
+const EMPTY: Data = {
+  service: "",
+  product: "",
+  region: "",
+  specs: "",
+  volume: "",
+  customVolume: "",
+  timeline: "",
+  name: "",
+  company: "",
+  email: "",
+  phone: "",
+};
+
+function wordCount(text: string) {
+  const trimmed = text.trim();
+  return trimmed ? trimmed.split(/\s+/).length : 0;
+}
 
 function Chip({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
   return (
@@ -52,6 +72,11 @@ export function ContactBody() {
   const [data, setData] = useState<Data>(EMPTY);
   const [sent, setSent] = useState(false);
   const set = (k: keyof Data, v: string) => setData((d) => ({ ...d, [k]: v }));
+
+  const specWords = wordCount(data.specs);
+  const setSpecs = (v: string) => {
+    if (wordCount(v) <= MAX_SPEC_WORDS) set("specs", v);
+  };
 
   const canNext = step === 0 ? !!data.service : step === 1 ? !!data.region : true;
   const canSend = !!data.name && /\S+@\S+\.\S+/.test(data.email);
@@ -152,12 +177,38 @@ export function ContactBody() {
                         </div>
                       </div>
                       <div>
-                        <label className="block text-[13px] font-medium text-[var(--color-muted)]">Order volume</label>
+                        <div className="flex items-center justify-between">
+                          <label className="block text-[13px] font-medium text-[var(--color-muted)]">
+                            Item & Specifications
+                          </label>
+                          <span className="font-[family-name:var(--font-mono)] text-[11px] text-[var(--color-muted)]">
+                            {specWords}/{MAX_SPEC_WORDS} words
+                          </span>
+                        </div>
+                        <textarea
+                          className={`${inputCls} mt-2 h-28 resize-none py-3`}
+                          placeholder="Describe the item, quantity, materials, dimensions or any other specifications…"
+                          value={data.specs}
+                          onChange={(e) => setSpecs(e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[13px] font-medium text-[var(--color-muted)]">Order quantity</label>
                         <div className="mt-2 flex flex-wrap gap-2">
                           {VOLUMES.map((v) => (
                             <Chip key={v} label={v} active={data.volume === v} onClick={() => set("volume", v)} />
                           ))}
                         </div>
+                        {data.volume === "Custom" && (
+                          <input
+                            className={`${inputCls} mt-3`}
+                            type="number"
+                            min={0}
+                            placeholder="Enter exact quantity"
+                            value={data.customVolume}
+                            onChange={(e) => set("customVolume", e.target.value)}
+                          />
+                        )}
                       </div>
                       <div>
                         <label className="block text-[13px] font-medium text-[var(--color-muted)]">Timeline</label>
@@ -214,7 +265,7 @@ export function ContactBody() {
                     onClick={submit}
                     className={`${buttonVariants({ variant: "primary" })} disabled:cursor-not-allowed disabled:opacity-40`}
                   >
-                    Get my Plan <ArrowRight className="h-4 w-4" />
+                    Submit <ArrowRight className="h-4 w-4" />
                   </button>
                 )}
               </div>
@@ -224,18 +275,18 @@ export function ContactBody() {
 
         {/* ---------- info + map ---------- */}
         <div className="flex flex-col gap-[18px]">
-          <div className="rounded-[28px] border border-[#e6ebf3] bg-[#0b1628] p-7 text-white shadow-[0_20px_55px_rgba(10,22,40,0.1)]">
+          <div className="rounded-[28px] border border-[#e6ebf3] bg-white p-7 shadow-[0_20px_55px_rgba(10,22,40,0.06)]">
             <span className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Direct</span>
-            <h3 className="mt-3 text-2xl font-semibold text-white">Let&apos;s build your brand together.</h3>
-            <p className="mt-3 text-sm leading-7 text-[#8a9ab5]">From concept to execution, our team helps you turn ideas into visible, memorable brand experiences.</p>
+            <h3 className="mt-3 text-2xl font-semibold text-[#0a1628]">Let&apos;s build your brand together.</h3>
+            <p className="mt-3 text-sm leading-7 text-[#5f6b80]">From concept to execution, our team helps you turn ideas into visible, memorable brand experiences.</p>
             <div className="mt-6 space-y-3">
-              <a href="mailto:marketing@novexa-global.in" className="flex items-center gap-3 rounded-xl border border-[#1a2a42] bg-[#0f1e36] px-4 py-3 text-[15px] text-[#f8f9fb] transition hover:border-[#2a4a6e]">
+              <a href="mailto:marketing@novexa-global.in" className="flex items-center gap-3 rounded-xl border border-[#e6ebf3] bg-[#f8f9fb] px-4 py-3 text-[15px] text-[#0a1628] transition hover:border-[#d7e0ee]">
                 <Mail className="h-[18px] w-[18px] text-[#f97316]" strokeWidth={1.7} /> marketing@novexa-global.in
               </a>
-              <a href="tel:+919818747929" className="flex items-center gap-3 rounded-xl border border-[#1a2a42] bg-[#0f1e36] px-4 py-3 text-[15px] text-[#f8f9fb] transition hover:border-[#2a4a6e]">
+              <a href="tel:+919818747929" className="flex items-center gap-3 rounded-xl border border-[#e6ebf3] bg-[#f8f9fb] px-4 py-3 text-[15px] text-[#0a1628] transition hover:border-[#d7e0ee]">
                 <Phone className="h-[18px] w-[18px] text-[#f97316]" strokeWidth={1.7} /> +91 9818747929
               </a>
-              <div className="flex items-start gap-3 rounded-xl border border-[#1a2a42] bg-[#0f1e36] px-4 py-3 text-[15px] text-[#8a9ab5]">
+              <div className="flex items-start gap-3 rounded-xl border border-[#e6ebf3] bg-[#f8f9fb] px-4 py-3 text-[15px] text-[#5f6b80]">
                 <MapPin className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#f97316]" strokeWidth={1.7} />
                 B-321, Plot No-4, Logix Technova, Sector-132, Noida-201304
               </div>

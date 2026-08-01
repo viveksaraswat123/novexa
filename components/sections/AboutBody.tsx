@@ -161,22 +161,22 @@ export function AboutBody() {
       </section>
 
       {/* PAN-India reach */}
-      <section className="bg-[var(--color-navy-2)] py-[clamp(64px,9vw,120px)] text-white">
+      <section className="bg-[#f8f9fb] py-[clamp(64px,9vw,120px)]">
         <div className="mx-auto max-w-[1200px] px-7">
           <Block>
-            <span className="kicker">// PAN India Reach</span>
-            <h2 className="heading mt-4 max-w-[640px] text-[clamp(26px,3.2vw,40px)] text-white">
+            <span className="kicker blue">// PAN India Reach</span>
+            <h2 className="heading mt-4 max-w-[640px] text-[clamp(26px,3.2vw,40px)] text-[var(--color-blue-deep)]">
               Execution capability across every major region in India.
             </h2>
           </Block>
-          <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-4">
             {REGIONS.map((r, i) => (
               <Block key={r.region} i={i}>
-                <div className="h-full bg-[var(--color-navy-2)] p-7">
-                  <div className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.12em] text-[var(--color-orange)]">
+                <div className="h-full bg-white p-7">
+                  <div className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.12em] text-[var(--color-orange-deep)]">
                     {r.region}
                   </div>
-                  <p className="mt-3 text-[15px] leading-relaxed text-[rgba(233,238,247,.8)]">{r.places}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-muted)]">{r.places}</p>
                 </div>
               </Block>
             ))}

@@ -4,15 +4,15 @@ import { Footer } from "@/components/layout/Footer";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-navy)]">
+    <div className="flex min-h-screen flex-col bg-white">
       <main className="flex flex-1 flex-col items-center justify-center px-7 text-center">
-        <p className="font-[family-name:var(--font-mono)] text-[11.5px] uppercase tracking-[0.18em] text-[var(--color-orange)]">
+        <p className="font-[family-name:var(--font-mono)] text-[11.5px] uppercase tracking-[0.18em] text-[var(--color-orange-deep)]">
           404 - Page not found
         </p>
-        <h1 className="heading mt-5 text-[clamp(36px,6vw,76px)] text-white">
+        <h1 className="heading mt-5 text-[clamp(36px,6vw,76px)] text-[var(--color-blue-deep)]">
           This page doesn&apos;t exist.
         </h1>
-        <p className="mt-5 max-w-[420px] text-[16.5px] leading-relaxed text-[rgba(233,238,247,.7)]">
+        <p className="mt-5 max-w-[420px] text-[16.5px] leading-relaxed text-[var(--color-muted)]">
           The page you&apos;re looking for doesn&apos;t exist or was moved. Let&apos;s get you back
           to a known route.
         </p>

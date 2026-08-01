@@ -114,20 +114,20 @@ export function IndustryTabs() {
             </div>
 
             {/* right: sample categories */}
-            <div className="bg-[var(--color-navy-2)] p-8 text-white sm:p-10">
-              <div className="kicker mb-5">Sample categories</div>
+            <div className="bg-[#f8f9fb] p-8 sm:p-10">
+              <div className="kicker blue mb-5">Sample categories</div>
               <div className="grid grid-cols-1 gap-3">
                 {a.categories.map((cat) => (
                   <div
                     key={cat}
-                    className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-[15px] transition-colors hover:border-white/25"
+                    className="flex items-center justify-between rounded-xl border border-[var(--color-line)] bg-white px-4 py-3.5 text-[15px] text-[var(--color-ink)] shadow-sm transition-colors hover:border-[#d7e0ee]"
                   >
                     {cat}
-                    <ArrowUpRight className="h-4 w-4 text-[var(--color-orange)]" />
+                    <ArrowUpRight className="h-4 w-4 text-[var(--color-orange-deep)]" />
                   </div>
                 ))}
               </div>
-              <p className="mt-6 text-[13.5px] leading-relaxed text-[rgba(159,182,214,.85)]">
+              <p className="mt-6 text-[13.5px] leading-relaxed text-[var(--color-muted)]">
                 Don&apos;t see your sector? We work across categories - tell us what you need branded
                 and where.
               </p>

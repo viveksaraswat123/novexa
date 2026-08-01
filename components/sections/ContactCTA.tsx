@@ -12,23 +12,7 @@ const WHATSAPP =
 
 export function ContactCTA() {
   return (
-    <section id="contact" className="relative overflow-hidden bg-[var(--color-navy)] py-[clamp(72px,11vw,140px)] text-center">
-      {/* glow */}
-      <div
-        className="pointer-events-none absolute left-1/2 top-[-30%] h-[760px] w-[760px] -translate-x-1/2 rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(35,75,133,.42), transparent 62%)" }}
-      />
-      {/* dotted network */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-50"
-        style={{
-          backgroundImage: "radial-gradient(rgba(159,182,214,.16) 1px, transparent 1px)",
-          backgroundSize: "34px 34px",
-          maskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, #000, transparent 75%)",
-          WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, #000, transparent 75%)",
-        }}
-      />
-
+    <section id="contact" className="relative overflow-hidden border-t border-[#e6ebf3] bg-[#f8f9fb] py-[clamp(64px,9vw,120px)] text-center">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -36,11 +20,11 @@ export function ContactCTA() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="relative mx-auto max-w-[1200px] px-7"
       >
-        <span className="kicker">// Start a Conversation</span>
-        <h2 className="heading mx-auto mt-[18px] mb-[18px] max-w-[760px] text-[clamp(30px,4.4vw,52px)] text-white">
+        <span className="kicker blue">// Start a Conversation</span>
+        <h2 className="heading mx-auto mt-[18px] mb-[18px] max-w-[760px] text-[clamp(28px,4vw,44px)] text-[var(--color-blue-deep)]">
           Tell us what you need to build.
         </h2>
-        <p className="mx-auto mb-8 max-w-[480px] text-[17px] leading-relaxed text-[rgba(233,238,247,.72)]">
+        <p className="mx-auto mb-8 max-w-[480px] text-[17px] leading-relaxed text-[var(--color-muted)]">
           Get a tailored plan - scope, indicative pricing and timelines - for your brand. We reply
           within one business day.
         </p>
@@ -58,7 +42,7 @@ export function ContactCTA() {
           </a>
         </div>
 
-        <p className="mt-5 font-[family-name:var(--font-mono)] text-[11.5px] tracking-[0.06em] text-[rgba(159,182,214,.7)]">
+        <p className="mt-5 font-[family-name:var(--font-mono)] text-[11.5px] tracking-[0.06em] text-[var(--color-muted)]">
           ~40 SECONDS · YOUR DETAILS STAY PRIVATE · NO OBLIGATION
         </p>
       </motion.div>

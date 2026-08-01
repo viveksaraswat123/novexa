@@ -49,11 +49,9 @@ export default function Clients() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section aria-label="Our Clients" className="bg-[#060c18] py-24 text-white">
+    <section aria-label="Our Clients" className="bg-white py-24 text-[#0a0f1a]">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#1e3050] to-transparent" />
-
-        <div ref={ref} className="px-1 py-12 md:py-16">
+        <div ref={ref} className="px-1">
           <motion.div
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
@@ -64,10 +62,10 @@ export default function Clients() {
               <p className="text-[0.7rem] font-medium uppercase tracking-[0.35em] text-[#4a7fa5]">
                 // Our Clients
               </p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white md:text-4xl">
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">
                 Trusted by India&apos;s Leading Brands.
               </h2>
-              <p className="mt-4 text-base leading-7 text-[#8a9ab5] md:text-lg">
+              <p className="mt-4 text-base leading-7 text-[#5f6b80] md:text-lg">
                 From FMCG giants to media houses - our work speaks across industries.
               </p>
             </div>
@@ -80,7 +78,7 @@ export default function Clients() {
                 <motion.div
                   key={client.name}
                   variants={itemVariants}
-                  className="group aspect-[3/2] overflow-hidden rounded-xl border border-[#1a2a42] bg-[#0b1628] transition-all duration-300 hover:border-[#2a4a6e] hover:bg-[#0f1e36]"
+                  className="group aspect-[3/2] overflow-hidden rounded-xl border border-[#e6ebf3] bg-[#f8f9fb] shadow-sm transition-all duration-300 hover:border-[#d7e0ee] hover:shadow-md"
                 >
                   <ClientCard client={client} />
                 </motion.div>
@@ -88,8 +86,6 @@ export default function Clients() {
             </motion.div>
           </motion.div>
         </div>
-
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#1e3050] to-transparent" />
       </div>
     </section>
   );
@@ -110,7 +106,7 @@ function ClientCard({ client }: { client: ClientLogo }) {
           onError={() => setImageError(true)}
         />
       ) : (
-        <div className="text-center text-xs font-medium text-[#3a5a7a]">{client.name}</div>
+        <div className="text-center text-xs font-medium text-[#5b6477]">{client.name}</div>
       )}
     </div>
   );
