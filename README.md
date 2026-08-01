@@ -72,3 +72,5 @@ npx shadcn@latest add dialog accordion sheet tabs
 
 
 currently version 3 is running
+
+git push --set-upstream origin backup/pre-homepage-restructure

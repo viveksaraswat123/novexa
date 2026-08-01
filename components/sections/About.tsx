@@ -2,14 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
-import { Lightbulb, Printer, Target } from "lucide-react";
 import { useRef } from "react";
-
-const values = [
-  { icon: Lightbulb, title: "Innovate", description: "Creative ideas that deliver" },
-  { icon: Printer, title: "Execute", description: "Precision in every detail" },
-  { icon: Target, title: "Excel", description: "Exceeding client expectations" },
-];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -39,7 +32,9 @@ export default function About() {
           <motion.div initial="hidden" animate={isInView ? "visible" : "hidden"} variants={containerVariants} className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
             <motion.div variants={itemVariants} className="max-w-2xl">
               <p className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// About Us</p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">ABOUT US</h2>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">
+                Building brands that stay memorable.
+              </h2>
               <p className="mt-5 text-lg leading-8 text-[#5f6b80]">
                 We are a leading provider of branding, printing, retail branding, POSM manufacturing, corporate gifting, promotional products and event activation solutions.
               </p>
@@ -48,19 +43,14 @@ export default function About() {
               </p>
             </motion.div>
             <motion.div variants={itemVariants} className="rounded-2xl border border-[#e6ebf3] bg-[#f8f9fb] p-6 shadow-sm sm:p-8">
-              <div className="space-y-4">
-                {values.map(({ icon: Icon, title, description }) => (
-                  <div key={title} className="flex items-center gap-4 rounded-xl border border-[#e6ebf3] bg-white px-4 py-4">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1e3a5f] text-[#f97316]">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-[#0a0f1a]">{title}</h3>
-                      <p className="text-sm text-[#5f6b80]">{description}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Vision</p>
+              <p className="mt-3 text-[15px] leading-7 text-[#0a0f1a]">
+                To become India&apos;s most trusted branding and marketing solutions company by delivering innovative and customer-focused services.
+              </p>
+              <p className="mt-6 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Mission</p>
+              <p className="mt-3 text-[15px] leading-7 text-[#0a0f1a]">
+                Deliver premium quality solutions, ensure timely execution, build long-term client relationships and create impactful brand experiences.
+              </p>
             </motion.div>
           </motion.div>
 
