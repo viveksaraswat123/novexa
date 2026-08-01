@@ -36,7 +36,7 @@ export default function VisionMission() {
             className="space-y-8"
           >
             <div className="max-w-2xl">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Vision & Mission</p>
+              <p className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Vision & Mission</p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">
                 Building brands that stay memorable.
               </h2>

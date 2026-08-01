@@ -20,7 +20,7 @@ export default function NotFound() {
           <Link href="/" className={buttonVariants({ variant: "primary" })}>
             Back to Home
           </Link>
-          <Link href="/contact" className={buttonVariants({ variant: "ghost" })}>
+          <Link href="/contact" className={buttonVariants({ variant: "ghostDark" })}>
             Get a Free Quote
           </Link>
         </div>

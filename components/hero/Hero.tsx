@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
 import { Magnetic } from "@/components/ui/Magnetic";
 
 const fade = {
@@ -37,7 +36,7 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto max-w-[1450px] px-6 py-24 lg:px-10 lg:py-32">
 
-        <div className="grid items-center gap-16 lg:grid-cols-[40%_60%]">
+        <div className="grid items-center gap-16 lg:grid-cols-[1fr_1fr] xl:grid-cols-[0.95fr_1.05fr]">
 
           {/* LEFT */}
           <motion.div
@@ -48,11 +47,9 @@ export function Hero() {
 
             <motion.div variants={fade} custom={0}>
 
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.35em] text-[#4a7fa5]">
-               
-              </span>
+             
 
-              <h1 className="mt-6 max-w-xl text-[clamp(42px,5vw,68px)] font-black leading-[1] tracking-[-0.04em] text-[#0a0f1a]">
+              <h1 className="mt-2 max-w-xl text-[clamp(28px,3.6vw,44px)] font-black leading-[1.15] tracking-[-0.03em] text-[#0a0f1a]">
 
                 We turn your brand into{" "}
 
@@ -112,10 +109,7 @@ export function Hero() {
 
               <Link
                 href="/services"
-                className={
-                  buttonVariants({ variant: "ghost" }) +
-                  " rounded-full border border-slate-200 bg-white px-8 py-4 text-sm font-semibold hover:border-[#f97316] hover:bg-orange-50"
-                }
+                className="inline-flex items-center rounded-full border border-slate-200 bg-white px-8 py-4 text-sm font-semibold text-[#0a0f1a] transition-all duration-300 hover:border-[#f97316] hover:bg-orange-50"
               >
                 Explore Services
               </Link>
@@ -161,58 +155,18 @@ export function Hero() {
 
           </motion.div>
 
-          {/* RIGHT */}
+          {/* RIGHT - video, laptop/desktop only */}
 
           <motion.div
             variants={fade}
             custom={3}
             initial="hidden"
             animate="show"
-            className="relative"
+            className="relative hidden lg:block"
           >
-
-            {/* Glass Badge */}
-
-            <div className="
-              absolute
-              right-8
-              top-8
-              z-20
-              rounded-full
-              bg-white/75
-              px-5
-              py-3
-              backdrop-blur-xl
-              shadow-lg
-            ">
-
-              {/* <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#0a0f1a]">
-                PAN India
-              </p> */}
-
-            </div>
-
-            {/* Video */}
-
-            <div className="
-              relative
-              h-[640px]
-              w-full
-              overflow-hidden
-              rounded-[36px]
-              lg:-mr-16
-              xl:-mr-24
-            ">
-
+            <div className="relative ml-auto w-full max-w-[600px] overflow-hidden rounded-[28px] bg-[#0a0f1a] shadow-[0_30px_80px_-20px_rgba(10,15,26,0.25)]">
               <video
-                className="
-                  h-full
-                  w-full
-                  object-cover
-                  transition-transform
-                  duration-700
-                  hover:scale-[1.03]
-                "
+                className="h-auto w-full"
                 src="/hero-video.mp4"
                 poster="/about/office-1.jpg"
                 autoPlay
@@ -220,9 +174,7 @@ export function Hero() {
                 loop
                 playsInline
               />
-
             </div>
-
           </motion.div>
 
         </div>

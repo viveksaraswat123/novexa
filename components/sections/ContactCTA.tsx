@@ -8,7 +8,7 @@ import { Magnetic } from "@/components/ui/Magnetic";
 
 const WHATSAPP =
   "https://wa.me/919818747929?text=" +
-  encodeURIComponent("Hi Novexa, I'd like to discuss branding and marketing solutions for ");
+  encodeURIComponent("Hi Novexa, I'd like to discuss branding and marketing solutions for my brand.");
 
 export function ContactCTA() {
   return (
@@ -36,14 +36,19 @@ export function ContactCTA() {
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </Magnetic>
-          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "ghost" })}>
+          <a
+            href={WHATSAPP}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-[46px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-[22px] font-[family-name:var(--font-display)] text-[15px] font-semibold text-white shadow-[0_2px_10px_rgba(37,211,102,0.32)] transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_8px_26px_rgba(37,211,102,0.40)] active:scale-[0.98]"
+          >
             <MessageCircle className="h-4 w-4" />
             Chat on WhatsApp
           </a>
         </div>
 
         <p className="mt-5 font-[family-name:var(--font-mono)] text-[11.5px] tracking-[0.06em] text-[var(--color-muted)]">
-          ~40 SECONDS · YOUR DETAILS STAY PRIVATE · NO OBLIGATION
+          ~FAST RESPONSE · YOUR DETAILS STAY PRIVATE · NO OBLIGATION
         </p>
       </motion.div>
     </section>

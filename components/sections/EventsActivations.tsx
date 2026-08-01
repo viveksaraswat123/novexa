@@ -44,7 +44,7 @@ export default function EventsActivations() {
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div ref={ref} className="space-y-8">
           <div className="max-w-2xl">
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Events & Activations</p>
+            <p className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Events & Activations</p>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">EVENTS & ACTIVATIONS</h2>
           </div>
           <motion.div initial="hidden" animate={isInView ? "visible" : "hidden"} variants={containerVariants} className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">

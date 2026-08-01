@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     siteName: "Novexa Global",
     title: "Novexa Global - Branding, Printing & POSM Solutions",
     description:
-      "Retail branding, printing, POSM manufacturing, corporate gifting and event activations - executed end to end, PAN India.",
+      "Retail branding, printing, POSM manufacturing, corporate gifting and event activations - executed end to end, across PAN India.",
   },
   twitter: { card: "summary_large_image", title: "Novexa Global", description: "Executing ideas. Expanding brands." },
   robots: { index: true, follow: true },

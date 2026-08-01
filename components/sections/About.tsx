@@ -38,7 +38,7 @@ export default function About() {
         <div ref={ref} className="space-y-10">
           <motion.div initial="hidden" animate={isInView ? "visible" : "hidden"} variants={containerVariants} className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
             <motion.div variants={itemVariants} className="max-w-2xl">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]"></p>
+              <p className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// About Us</p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">ABOUT US</h2>
               <p className="mt-5 text-lg leading-8 text-[#5f6b80]">
                 We are a leading provider of branding, printing, retail branding, POSM manufacturing, corporate gifting, promotional products and event activation solutions.

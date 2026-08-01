@@ -9,7 +9,7 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Retail branding, POSM manufacturing, printing, events & activations, corporate gifting and custom display units - one accountable partner across the whole build.",
+    "POSM solutions, printing & packaging, retail branding, custom display units, influencer marketing, event activations, brand partnerships, social strategy, online reputation management and corporate gifting - one accountable partner across the whole build.",
 };
 
 export default function ServicesPage() {

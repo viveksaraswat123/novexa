@@ -1,48 +1,93 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Store, Layers, Printer, Gift, PartyPopper, LayoutGrid, Check } from "lucide-react";
+import {
+  ShoppingCart,
+  Printer,
+  Building2,
+  MonitorPlay,
+  ShoppingBag,
+  LayoutGrid,
+  Megaphone,
+  UsersRound,
+  Gift,
+  Check,
+} from "lucide-react";
 
-const ease = [0.22, 1, 0.36, 1] as const;
-
-const SERVICES = [
+export const SERVICES = [
   {
-    icon: Store,
-    title: "Retail & Store Branding",
-    body: "Office, showroom, mall and vehicle branding that puts your identity in front of the people who matter.",
-    includes: ["Office & reception branding", "Showroom & mall branding", "Wall graphics & glass branding"],
-  },
-  {
-    icon: LayoutGrid,
-    title: "POSM Manufacturing",
-    body: "In-house design and manufacturing of point-of-sale materials, built to spec and shipped ready to install.",
+    icon: ShoppingCart,
+    slug: "posm-solutions",
+    title: "POSM Solutions",
+    body: "Point-of-sale materials designed and manufactured to convert footfall, from single outlets to national chains.",
     includes: ["Counter-top & floor display units", "Acrylic, metal & MDF displays", "Standees, canopies & racks"],
   },
   {
     icon: Printer,
-    title: "Printing Solutions",
-    body: "Brochures to packaging - premium print production with consistent quality at any volume.",
-    includes: ["Brochures, flyers & catalogues", "Stickers, labels & packaging", "Visiting cards & promo material"],
+    slug: "printing-packaging",
+    title: "Printing & Packaging",
+    body: "Premium print production for every touchpoint, from brochures to retail-ready packaging.",
+    includes: ["Brochures, flyers & catalogues", "Labels & packaging boxes", "Visiting cards & promo material"],
   },
   {
-    icon: PartyPopper,
-    title: "Events & Activations",
-    body: "Product launches, road shows and mall activations planned and executed end to end.",
-    includes: ["Product launches", "Road shows & mall activations", "Exhibition stalls & corporate events"],
+    icon: Building2,
+    slug: "retail-indoor-outdoor-branding",
+    title: "Retail, Indoor & Outdoor Branding",
+    body: "Office, showroom, mall and vehicle branding that puts your identity in front of the people who matter.",
+    includes: ["Office & reception branding", "Showroom & mall branding", "Wall graphics & glass branding"],
   },
   {
-    icon: Gift,
-    title: "Corporate Gifting",
-    body: "Premium, branded gifting that leaves a lasting impression on clients, partners and teams.",
-    includes: ["Custom-branded merchandise", "Festive & milestone gifting", "Employee & client recognition"],
-  },
-  {
-    icon: Layers,
+    icon: MonitorPlay,
+    slug: "custom-display-units",
     title: "Custom Display Units",
     body: "Bespoke display and fixture design for brands that need something off the standard catalogue.",
     includes: ["Concept design & prototyping", "Material selection & fabrication", "PAN-India installation"],
   },
+  {
+    icon: ShoppingBag,
+    slug: "influencer-marketing",
+    title: "Influencer Marketing & Campaigns",
+    body: "Creator partnerships that put your brand in front of the right audience, backed by clear reporting.",
+    includes: ["Creator sourcing & vetting", "Campaign planning & briefs", "Performance tracking & reporting"],
+  },
+  {
+    icon: LayoutGrid,
+    slug: "events-activations",
+    title: "Event & Campaign Activations",
+    body: "Product launches, road shows and mall activations planned and executed end to end.",
+    includes: ["Product launches", "Road shows & mall activations", "Exhibition stalls & corporate events"],
+  },
+  {
+    icon: Printer,
+    slug: "brand-partnerships",
+    title: "Brand Partnerships & Collaborations",
+    body: "Co-branded initiatives and strategic tie-ups that expand your reach without diluting your identity.",
+    includes: ["Partner identification", "Co-branded campaign design", "Contract & execution support"],
+  },
+  {
+    icon: UsersRound,
+    slug: "social-strategy-content",
+    title: "Social Strategy & Content Creation",
+    body: "A content engine built around your brand voice, planned and produced for consistent output.",
+    includes: ["Content calendars & strategy", "Photo & video production", "Copywriting & captions"],
+  },
+  {
+    icon: Megaphone,
+    slug: "orm",
+    title: "Online Reputation Management",
+    body: "Active monitoring and response so your brand's online presence stays accurate and trustworthy.",
+    includes: ["Review & mention monitoring", "Response management", "Sentiment reporting"],
+  },
+  {
+    icon: Gift,
+    slug: "corporate-gifting",
+    title: "Corporate Gifting",
+    body: "Premium, branded gifting that leaves a lasting impression on clients, partners and teams.",
+    includes: ["Custom-branded merchandise", "Festive & milestone gifting", "Employee & client recognition"],
+  },
 ];
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function ServicesBody() {
   return (
@@ -57,20 +102,21 @@ export function ServicesBody() {
         >
           <span className="kicker blue">// Capabilities</span>
           <p className="mt-4 text-[17px] leading-relaxed text-[var(--color-muted)]">
-            Six services, one accountable partner. Engage one or all - we plug into wherever your
-            brand needs execution.
+            Ten services, one accountable partner - engage one, or hand us the entire brand
+            execution.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-[18px] md:grid-cols-2">
-          {SERVICES.map(({ icon: Icon, title, body, includes }, i) => (
+        <div id="all" className="grid grid-cols-1 gap-[18px] md:grid-cols-2">
+          {SERVICES.map(({ icon: Icon, slug, title, body, includes }, i) => (
             <motion.div
               key={title}
+              id={slug}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: (i % 2) * 0.08, ease }}
-              className="group relative overflow-hidden rounded-2xl border border-[var(--color-line)] bg-white p-8 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-[4px] hover:border-[#d7e0ee] hover:shadow-[0_24px_56px_rgba(16,49,90,.12)]"
+              transition={{ duration: 0.5, delay: (i % 2) * 0.06, ease }}
+              className="group relative scroll-mt-28 overflow-hidden rounded-2xl border border-[var(--color-line)] bg-white p-8 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-[4px] hover:border-[#d7e0ee] hover:shadow-[0_24px_56px_rgba(16,49,90,.12)]"
             >
               <span className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[var(--color-orange)] to-[var(--color-orange-deep)] transition-transform duration-[450ms] group-hover:scale-x-100" />
               <div className="mb-5 grid h-[46px] w-[46px] place-items-center rounded-[12px] bg-[var(--color-blue-100)] text-[var(--color-blue)] transition-colors duration-300 group-hover:bg-[var(--color-blue)] group-hover:text-white">

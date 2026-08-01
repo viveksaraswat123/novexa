@@ -11,10 +11,10 @@ const reveal = {
 };
 
 const STATS = [
-  ["12+", "Years operating"],
+  ["6+", "Years operating"],
+  ["100+", "Clients"],
+  ["24+", "States covered"],
   ["500+", "Projects delivered"],
-  ["25+", "States covered"],
-  ["10+", "Marquee clients"],
 ];
 
 const VALUES = [
@@ -55,13 +55,13 @@ export function AboutBody() {
                   Novexa Global is a branding, printing, retail branding, POSM manufacturing,
                   corporate gifting, promotional products and event activation company. We started
                   with a simple observation: brands don&apos;t lose visibility because the idea was
-                  weak - they lose it in execution. Between a design and a finished display. Between
-                  a brief and a nationwide rollout.
+                  weak - they lose it in execution, in the gap between a design and a finished
+                  display, between a brief and a nationwide rollout.
                 </p>
                 <p>
                   We exist to close that gap. We help businesses enhance their brand visibility
-                  through innovative, high-quality and cost-effective marketing solutions - designed,
-                  manufactured and installed by one accountable team, PAN India.
+                  through innovative, high-quality and cost-effective marketing solutions, designed,
+                  manufactured and installed by one accountable team, across PAN India.
                 </p>
               </div>
             </Block>
@@ -97,14 +97,14 @@ export function AboutBody() {
         <div className="mx-auto max-w-[1200px] px-7">
           <div className="grid gap-10 md:grid-cols-2">
             <Block>
-              <div className="kicker blue mb-3">Vision</div>
+              <div className="kicker blue mb-3">// Vision</div>
               <p className="text-[19px] leading-relaxed text-[var(--color-ink)]">
                 To become India&apos;s most trusted branding and marketing solutions company by
                 delivering innovative and customer-focused services.
               </p>
             </Block>
             <Block i={1}>
-              <div className="kicker blue mb-3">Mission</div>
+              <div className="kicker blue mb-3">// Mission</div>
               <p className="text-[19px] leading-relaxed text-[var(--color-ink)]">
                 Deliver premium quality solutions, ensure timely execution, build long-term client
                 relationships and create impactful brand experiences.
@@ -141,7 +141,7 @@ export function AboutBody() {
                 Headquartered in Logix Technova, Noida.
               </h2>
               <p className="mt-4 max-w-[420px] text-[16px] leading-relaxed text-[var(--color-muted)]">
-                B-321, Plot No-4, Logix Technova, Sector-132, Noida-201304 - our production and
+                B-321, Plot No-4, Logix Technova, Sector-132, Noida 201304: our production and
                 client servicing hub for PAN-India rollouts.
               </p>
             </Block>

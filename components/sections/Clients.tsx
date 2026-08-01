@@ -59,7 +59,7 @@ export default function Clients() {
             className="space-y-8"
           >
             <div className="max-w-3xl">
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.35em] text-[#4a7fa5]">
+              <p className="text-[1.05rem] font-semibold uppercase tracking-[0.35em] text-[#4a7fa5]">
                 // Our Clients
               </p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">

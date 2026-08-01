@@ -13,7 +13,7 @@ const VOLUMES = ["0-100", "500-1000", "1000-5000", "5000-20000", "Custom"];
 const TIMELINES = ["ASAP", "1–2 weeks", "2–4 weeks", "Exploring"];
 const MAX_SPEC_WORDS = 200;
 
-const WHATSAPP = "https://wa.me/919818747929?text=" + encodeURIComponent("Hi Novexa, I'd like to discuss branding and marketing solutions for ");
+const WHATSAPP = "https://wa.me/919818747929?text=" + encodeURIComponent("Hi Novexa, I'd like to discuss branding and marketing solutions for my brand.");
 const MAP_SRC = "https://www.google.com/maps?q=B-321,+Plot+No-4,+Logix+Technova,+Sector-132,+Noida-201304&output=embed";
 
 type Data = {
@@ -108,7 +108,12 @@ export function ContactBody() {
               <p className="mx-auto mt-3 max-w-[380px] text-[15px] leading-relaxed text-[var(--color-muted)]">
                 Our team will get back to you within one business day. Want to talk now?
               </p>
-              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={`${buttonVariants({ variant: "primary" })} mt-6`}>
+              <a
+                href={WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex h-[46px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-[22px] font-[family-name:var(--font-display)] text-[15px] font-semibold text-white shadow-[0_2px_10px_rgba(37,211,102,0.32)] transition-[transform,box-shadow] duration-200 hover:shadow-[0_8px_26px_rgba(37,211,102,0.40)] active:scale-[0.98]"
+              >
                 <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
               </a>
             </motion.div>
@@ -276,7 +281,7 @@ export function ContactBody() {
         {/* ---------- info + map ---------- */}
         <div className="flex flex-col gap-[18px]">
           <div className="rounded-[28px] border border-[#e6ebf3] bg-white p-7 shadow-[0_20px_55px_rgba(10,22,40,0.06)]">
-            <span className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Direct</span>
+            <span className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Direct</span>
             <h3 className="mt-3 text-2xl font-semibold text-[#0a1628]">Let&apos;s build your brand together.</h3>
             <p className="mt-3 text-sm leading-7 text-[#5f6b80]">From concept to execution, our team helps you turn ideas into visible, memorable brand experiences.</p>
             <div className="mt-6 space-y-3">
@@ -291,7 +296,12 @@ export function ContactBody() {
                 B-321, Plot No-4, Logix Technova, Sector-132, Noida-201304
               </div>
             </div>
-            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={`${buttonVariants({ variant: "primary" })} mt-6 w-full`}>
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-[22px] font-[family-name:var(--font-display)] text-[15px] font-semibold text-white shadow-[0_2px_10px_rgba(37,211,102,0.32)] transition-[transform,box-shadow] duration-200 hover:shadow-[0_8px_26px_rgba(37,211,102,0.40)] active:scale-[0.98]"
+            >
               <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
             </a>
           </div>
