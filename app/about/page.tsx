@@ -9,7 +9,7 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Novexa Global is the operations team behind your supply chain — vetting factories, verifying quality, negotiating terms and managing logistics across 18+ countries.",
+    "Novexa Global is a leading provider of Branding, Printing, Retail Branding, POSM manufacturing, Corporate Gifting and Event & Campaign Activation solutions across India.",
 };
 
 export default function AboutPage() {
@@ -18,8 +18,8 @@ export default function AboutPage() {
       <Navbar />
       <PageHero
         kicker="// About Novexa"
-        title="We're the operations team behind your supply chain."
-        subtitle="Twelve years closing the gaps where cross-border sourcing usually breaks — between finding a supplier and trusting them, between a quote and the landed cost."
+        title="Executing ideas. Expanding brands."
+        subtitle="Six years helping businesses enhance their brand visibility through innovative, high-quality and cost-effective marketing solutions across India."
       />
       <AboutBody />
       <ContactCTA />

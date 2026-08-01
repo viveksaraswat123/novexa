@@ -4,11 +4,11 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
 const STEPS = [
-  { n: 1, title: "Brief", body: "We learn your product, specs, volumes and targets." },
-  { n: 2, title: "Source", body: "Shortlist vetted suppliers across best-fit markets." },
-  { n: 3, title: "Verify", body: "Factory checks, samples and quality validation." },
-  { n: 4, title: "Negotiate", body: "We secure terms, pricing and timelines for you." },
-  { n: 5, title: "Deliver", body: "Production, QC and logistics, managed to your door." },
+  { n: 1, title: "Brief", body: "We learn your brand, goals, scale and timelines." },
+  { n: 2, title: "Design", body: "Concepts and specs tailored to your identity and budget." },
+  { n: 3, title: "Produce", body: "In-house manufacturing and printing, quality-checked at every stage." },
+  { n: 4, title: "Approve", body: "Samples and sign-off before full-scale production." },
+  { n: 5, title: "Install", body: "Rollout and installation, managed PAN India to your last outlet." },
 ];
 
 export function Process() {
@@ -21,7 +21,7 @@ export function Process() {
         <div className="mb-[54px] max-w-[620px]">
           <span className="kicker">// The Process</span>
           <h2 className="heading mt-4 text-[clamp(28px,3.6vw,46px)] text-white">
-            A clear path from requirement to delivery.
+            A clear path from brief to installed.
           </h2>
         </div>
 

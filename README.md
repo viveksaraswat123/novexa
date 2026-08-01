@@ -1,6 +1,6 @@
-# Novexa Global — Website (Next.js 15)
+# Novexa Global - Website (Next.js 15)
 
-Production-grade multi-page marketing site. The Three.js globe lives **only** in the homepage hero — every other page is pure DOM + Framer Motion for fast loads.
+Production-grade multi-page marketing site. The Three.js globe lives **only** in the homepage hero - every other page is pure DOM + Framer Motion for fast loads.
 
 ## Stack
 Next.js 15 · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · React Three Fiber
@@ -38,7 +38,7 @@ components/
 lib/utils.ts
 ```
 
-## Before launch — replace these placeholders
+## Before launch - replace these placeholders
 - **WhatsApp number** `910000000000` → in `ContactCTA.tsx`, `ContactBody.tsx`, `FloatingWhatsApp.tsx`
 - **Email / phone** → in `ContactBody.tsx`
 - **Office address + Google Maps** → in `ContactBody.tsx` (`MAP_SRC` query string)
@@ -69,3 +69,8 @@ npx shadcn@latest add dialog accordion sheet tabs
 - Each page exports `metadata` (title, description) for SEO.
 - `sitemap.ts` covers all routes including service/industry sub-pages.
 - `not-found.tsx` is a styled on-brand 404.
+
+
+currently version 3 is running
+
+git push --set-upstream origin backup/pre-homepage-restructure

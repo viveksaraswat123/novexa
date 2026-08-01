@@ -1,68 +1,59 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Boxes, Globe2, Users, FileText, Network, ArrowLeftRight, ArrowRight } from "lucide-react";
+import { motion, useInView } from "framer-motion";
+import { ShoppingCart, Store, Building2, MonitorPlay, ShoppingBag, Gift, Printer, UsersRound, Megaphone, LayoutGrid } from "lucide-react";
+import { useRef } from "react";
 
-const SERVICES = [
-  { icon: Boxes, title: "Procurement Solutions", body: "End-to-end buying, managed by people who answer for the result." },
-  { icon: Globe2, title: "Global Sourcing", body: "Find the right supplier in the right country - vetted, not guessed." },
-  { icon: Users, title: "Vendor Management", body: "One accountable point of contact across every supplier you use." },
-  { icon: FileText, title: "Import–Export Consulting", body: "Duties, documentation and compliance, handled cleanly." },
-  { icon: Network, title: "Supply Chain Support", body: "Visibility and control from purchase order to delivery." },
-  { icon: ArrowLeftRight, title: "Trade Facilitation", body: "Smooth movement of goods across borders, without surprises." },
+const services = [
+  { icon: ShoppingCart, title: "POSM Solutions" },
+  { icon: Printer, title: "Printing & Packaging" },
+  { icon: Building2, title: "Retail, Indoor & Outdoor Branding" },
+  { icon: MonitorPlay, title: "Custom Display Units" },
+  { icon: ShoppingBag, title: "Influencer Marketing & Campaigns" },
+  { icon: LayoutGrid, title: "Event & Campaign Activations" },
+  { icon: Printer, title: "Brand Partnerships & Collaborations" },
+  { icon: UsersRound, title: "Social Strategy & Content Creation" },
+  { icon: Megaphone, title: "Online Reputation Management (ORM)" },
+  { icon: Gift, title: "Corporate Gifting" },
 ];
 
-const grid = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.07 } },
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.07 } },
 };
-const item = {
+
+const itemVariants = {
   hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const } },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+  },
 };
 
-export function Services() {
-  return (
-    <section id="services" className="py-[clamp(72px,11vw,140px)]">
-      <div className="mx-auto max-w-[1200px] px-7">
-        <div className="mb-[54px] max-w-[620px]">
-          <span className="kicker blue">// What We Do</span>
-          <h2 className="heading mt-4 text-[clamp(28px,3.6vw,46px)] text-[var(--color-blue-deep)]">
-            One accountable partner, across the whole chain.
-          </h2>
-          <p className="mt-4 max-w-[520px] text-[17px] leading-relaxed text-[var(--color-muted)]">
-            Most sourcing fails in the gaps - between finding a supplier and trusting them, between a
-            quote and the landed cost. We close them.
-          </p>
-        </div>
+export default function Services() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
 
-        <motion.div
-          variants={grid}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-60px" }}
-          className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {SERVICES.map(({ icon: Icon, title, body }) => (
-            <motion.a
-              key={title}
-              href="#contact"
-              variants={item}
-              className="group relative overflow-hidden rounded-2xl border border-[var(--color-line)] bg-white p-[30px_26px_28px] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-[5px] hover:border-[#d7e0ee] hover:shadow-[0_24px_56px_rgba(16,49,90,.13)]"
-            >
-              {/* orange route-line sweep */}
-              <span className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[var(--color-orange)] to-[var(--color-orange-deep)] transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
-              <div className="mb-5 grid h-[42px] w-[42px] place-items-center rounded-[11px] bg-[var(--color-blue-100)] text-[var(--color-blue)] transition-colors duration-300 group-hover:bg-[var(--color-blue)] group-hover:text-white">
-                <Icon className="h-5 w-5" strokeWidth={1.6} />
-              </div>
-              <h3 className="heading mb-[9px] text-[19px] text-[var(--color-blue-deep)]">{title}</h3>
-              <p className="text-[14.5px] leading-[1.55] text-[var(--color-muted)]">{body}</p>
-              <span className="mt-[18px] inline-flex items-center gap-1.5 font-[family-name:var(--font-mono)] text-[11.5px] uppercase tracking-[0.1em] text-[var(--color-blue-int)] transition-colors group-hover:text-[var(--color-orange-deep)]">
-                Learn more <ArrowRight className="h-3.5 w-3.5" />
-              </span>
-            </motion.a>
-          ))}
-        </motion.div>
+  return (
+    <section id="services" className="bg-white py-24 text-[#0a0f1a]">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div ref={ref} className="space-y-8">
+          <div className="max-w-2xl">
+            <p className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Our Services</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">From strategy to execution, we cover every touchpoint.</h2>
+          </div>
+          <motion.div initial="hidden" animate={isInView ? "visible" : "hidden"} variants={containerVariants} className="grid grid-cols-2 gap-4 md:grid-cols-5">
+            {services.map(({ icon: Icon, title }, index) => (
+              <motion.div key={title} variants={itemVariants} className="rounded-2xl border border-[#e6ebf3] bg-[#f8f9fb] p-6 text-center shadow-sm">
+                <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full ${index % 2 === 0 ? "bg-[#1e3a5f] text-white" : "bg-[#f97316] text-white"}`}>
+                  <Icon className="h-6 w-6" />
+                </div>
+                <h3 className="mt-4 text-sm font-semibold text-[#0a0f1a]">{title}</h3>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

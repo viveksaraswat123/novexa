@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useMemo, useRef, useState, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useInView } from "framer-motion";
 import * as THREE from "three";
@@ -8,11 +8,11 @@ import * as THREE from "three";
 /* ---------- data ---------- */
 type Hub = { name: string; lat: number; lon: number; stat: string };
 const HUBS: Hub[] = [
-  { name: "India", lat: 22.5, lon: 78.9, stat: "₹420 Cr sourced · 90+ suppliers" },
-  { name: "China", lat: 31.2, lon: 121.5, stat: "Largest sourcing corridor" },
-  { name: "UAE", lat: 25.2, lon: 55.3, stat: "Re-export & logistics hub" },
-  { name: "Germany", lat: 50.1, lon: 8.7, stat: "Precision & industrial goods" },
-  { name: "USA", lat: 40.7, lon: -74.0, stat: "Primary buyer market" },
+  { name: "Delhi NCR", lat: 28.6, lon: 77.2, stat: "HQ · production & client servicing" },
+  { name: "Mumbai", lat: 19.1, lon: 72.9, stat: "Retail & media activations" },
+  { name: "Bengaluru", lat: 12.97, lon: 77.6, stat: "Corporate gifting & events" },
+  { name: "Ahmedabad", lat: 23.0, lon: 72.6, stat: "POSM manufacturing partners" },
+  { name: "Kolkata", lat: 22.6, lon: 88.4, stat: "Eastern region rollout" },
 ];
 const ARCS: [number, number][] = [[0, 1], [0, 2], [0, 3], [1, 4], [2, 3]];
 
@@ -303,6 +303,18 @@ export default function Globe() {
   const mouseRef = useRef<MouseState>(null);
   const inView = useInView(wrapRef);
   const mobile = typeof window !== "undefined" && window.innerWidth < 768;
+  const [webglSupported, setWebglSupported] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const c = document.createElement("canvas");
+      const ctx = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+      setWebglSupported(!!ctx);
+    } catch (e) {
+      setWebglSupported(false);
+    }
+  }, []);
 
   const onMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     const el = wrapRef.current;
@@ -319,11 +331,13 @@ export default function Globe() {
   return (
     <div
       ref={wrapRef}
-      className="absolute right-[-12%] top-1/2 h-[90%] w-[65%] -translate-y-1/2"
+      className="relative h-full w-full"
       onPointerMove={onMove}
       onPointerLeave={() => (mouseRef.current = null)}
     >
       <Canvas
+        className="h-full w-full"
+        style={{ position: "absolute", inset: 0 }}
         frameloop={inView ? "always" : "never"}
         dpr={[1, mobile ? 1.5 : 2]}
         camera={{ position: [0, 20, 420], fov: 34 , near: 1, far: 2000 }}
@@ -343,6 +357,12 @@ export default function Globe() {
         </div>
         <div data-stat className="mt-1 font-[family-name:var(--font-mono)] text-[11px] text-[#9fb6d6]" />
       </div>
+
+      {webglSupported === false && (
+        <div className="absolute inset-0 flex items-center justify-center bg-[var(--color-navy)] text-sm text-[#8a9ab5]">
+          3D preview unavailable in this browser
+        </div>
+      )}
     </div>
   );
 }

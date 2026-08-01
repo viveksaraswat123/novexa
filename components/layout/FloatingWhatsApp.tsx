@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const WHATSAPP = "https://wa.me/910000000000";
+const WHATSAPP = "https://wa.me/919818747929";
 
 export function FloatingWhatsApp() {
   const [show, setShow] = useState(false);
