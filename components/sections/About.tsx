@@ -31,7 +31,7 @@ export default function About() {
         <div ref={ref} className="space-y-10">
           <motion.div initial="hidden" animate={isInView ? "visible" : "hidden"} variants={containerVariants} className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
             <motion.div variants={itemVariants} className="max-w-2xl">
-              <p className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// About Us</p>
+              <p className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">About Us</p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">
                 Building brands that stay memorable.
               </h2>
@@ -43,11 +43,11 @@ export default function About() {
               </p>
             </motion.div>
             <motion.div variants={itemVariants} className="rounded-2xl border border-[#e6ebf3] bg-[#f8f9fb] p-6 shadow-sm sm:p-8">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Vision</p>
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">Vision</p>
               <p className="mt-3 text-[15px] leading-7 text-[#0a0f1a]">
                 To become India&apos;s most trusted branding and marketing solutions company by delivering innovative and customer-focused services.
               </p>
-              <p className="mt-6 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Mission</p>
+              <p className="mt-6 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">Mission</p>
               <p className="mt-3 text-[15px] leading-7 text-[#0a0f1a]">
                 Deliver premium quality solutions, ensure timely execution, build long-term client relationships and create impactful brand experiences.
               </p>

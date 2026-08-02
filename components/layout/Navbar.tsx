@@ -11,8 +11,8 @@ import { SERVICES } from "@/components/sections/ServicesBody";
 
 const LINKS: [string, string][] = [
   ["Home", "/"],
-  ["Industries", "/industries"],
-  ["About", "/about"],
+  ["About Us", "/about"],
+  ["Contact", "/contact"],
 ];
 
 export function Navbar() {

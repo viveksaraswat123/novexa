@@ -21,6 +21,7 @@ export const SERVICES = [
     title: "POSM Solutions",
     body: "Point-of-sale materials designed and manufactured to convert footfall, from single outlets to national chains.",
     includes: ["Counter-top & floor display units", "Acrylic, metal & MDF displays", "Standees, canopies & racks"],
+    pairsWith: ["retail-indoor-outdoor-branding", "custom-display-units", "printing-packaging", "events-activations"],
   },
   {
     icon: Printer,
@@ -28,6 +29,7 @@ export const SERVICES = [
     title: "Printing & Packaging",
     body: "Premium print production for every touchpoint, from brochures to retail-ready packaging.",
     includes: ["Brochures, flyers & catalogues", "Labels & packaging boxes", "Visiting cards & promo material"],
+    pairsWith: ["posm-solutions", "corporate-gifting", "retail-indoor-outdoor-branding", "brand-partnerships"],
   },
   {
     icon: Building2,
@@ -35,6 +37,7 @@ export const SERVICES = [
     title: "Retail, Indoor & Outdoor Branding",
     body: "Office, showroom, mall and vehicle branding that puts your identity in front of the people who matter.",
     includes: ["Office & reception branding", "Showroom & mall branding", "Wall graphics & glass branding"],
+    pairsWith: ["posm-solutions", "custom-display-units", "printing-packaging", "events-activations"],
   },
   {
     icon: MonitorPlay,
@@ -42,6 +45,7 @@ export const SERVICES = [
     title: "Custom Display Units",
     body: "Bespoke display and fixture design for brands that need something off the standard catalogue.",
     includes: ["Concept design & prototyping", "Material selection & fabrication", "PAN-India installation"],
+    pairsWith: ["posm-solutions", "retail-indoor-outdoor-branding", "events-activations", "printing-packaging"],
   },
   {
     icon: ShoppingBag,
@@ -49,6 +53,7 @@ export const SERVICES = [
     title: "Influencer Marketing & Campaigns",
     body: "Creator partnerships that put your brand in front of the right audience, backed by clear reporting.",
     includes: ["Creator sourcing & vetting", "Campaign planning & briefs", "Performance tracking & reporting"],
+    pairsWith: ["social-strategy-content", "events-activations", "orm", "brand-partnerships"],
   },
   {
     icon: LayoutGrid,
@@ -56,6 +61,7 @@ export const SERVICES = [
     title: "Event & Campaign Activations",
     body: "Product launches, road shows and mall activations planned and executed end to end.",
     includes: ["Product launches", "Road shows & mall activations", "Exhibition stalls & corporate events"],
+    pairsWith: ["posm-solutions", "retail-indoor-outdoor-branding", "influencer-marketing", "corporate-gifting"],
   },
   {
     icon: Printer,
@@ -63,6 +69,7 @@ export const SERVICES = [
     title: "Brand Partnerships & Collaborations",
     body: "Co-branded initiatives and strategic tie-ups that expand your reach without diluting your identity.",
     includes: ["Partner identification", "Co-branded campaign design", "Contract & execution support"],
+    pairsWith: ["influencer-marketing", "events-activations", "social-strategy-content", "printing-packaging"],
   },
   {
     icon: UsersRound,
@@ -70,6 +77,7 @@ export const SERVICES = [
     title: "Social Strategy & Content Creation",
     body: "A content engine built around your brand voice, planned and produced for consistent output.",
     includes: ["Content calendars & strategy", "Photo & video production", "Copywriting & captions"],
+    pairsWith: ["influencer-marketing", "orm", "brand-partnerships", "events-activations"],
   },
   {
     icon: Megaphone,
@@ -77,6 +85,7 @@ export const SERVICES = [
     title: "Online Reputation Management",
     body: "Active monitoring and response so your brand's online presence stays accurate and trustworthy.",
     includes: ["Review & mention monitoring", "Response management", "Sentiment reporting"],
+    pairsWith: ["social-strategy-content", "influencer-marketing", "brand-partnerships"],
   },
   {
     icon: Gift,
@@ -84,6 +93,7 @@ export const SERVICES = [
     title: "Corporate Gifting",
     body: "Premium, branded gifting that leaves a lasting impression on clients, partners and teams.",
     includes: ["Custom-branded merchandise", "Festive & milestone gifting", "Employee & client recognition"],
+    pairsWith: ["printing-packaging", "events-activations", "posm-solutions", "retail-indoor-outdoor-branding"],
   },
 ];
 
@@ -108,7 +118,7 @@ export function ServicesBody() {
         </motion.div>
 
         <div id="all" className="grid grid-cols-1 gap-[18px] md:grid-cols-2">
-          {SERVICES.map(({ icon: Icon, slug, title, body, includes }, i) => (
+          {SERVICES.map(({ icon: Icon, slug, title, body, includes, pairsWith }, i) => (
             <motion.div
               key={title}
               id={slug}
@@ -132,6 +142,28 @@ export function ServicesBody() {
                   </li>
                 ))}
               </ul>
+              {pairsWith && pairsWith.length > 0 && (
+                <div className="mt-5 border-t border-[var(--color-line)] pt-5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                    Pairs well with
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {pairsWith.map((s) => {
+                      const svc = SERVICES.find((x) => x.slug === s);
+                      if (!svc) return null;
+                      return (
+                        <a
+                          key={s}
+                          href={`#${s}`}
+                          className="rounded-full border border-[var(--color-line)] px-2.5 py-1 text-[12px] text-[var(--color-blue-int)] transition-colors hover:border-[var(--color-blue-int)] hover:bg-[var(--color-blue-100)]"
+                        >
+                          {svc.title}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </motion.div>
           ))}
         </div>

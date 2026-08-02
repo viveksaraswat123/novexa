@@ -170,9 +170,27 @@ export function Hero() {
 
             </motion.div>
 
+            {/* VIDEO - mobile/tablet, inline below CTA */}
+
+            <motion.div
+              variants={fade}
+              custom={3}
+              className="relative -mx-5 aspect-[4/3] w-[calc(100%+2.5rem)] overflow-hidden rounded-2xl bg-[#0a0f1a] shadow-[0_20px_50px_-16px_rgba(10,15,26,0.3)] sm:-mx-6 sm:aspect-video sm:w-[calc(100%+3rem)] sm:rounded-[28px] lg:hidden"
+            >
+              <video
+                className="h-full w-full object-cover"
+                src="/hero-video.mp4"
+                poster="/about/office-1.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+              />
+            </motion.div>
+
           </motion.div>
 
-          {/* RIGHT - video, laptop/desktop only */}
+          {/* RIGHT - video, laptop/desktop only, scroll-linked */}
 
           <motion.div
             variants={fade}
