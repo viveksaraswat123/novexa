@@ -36,7 +36,7 @@ export default function Services() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="services" className="bg-white py-24 text-[#0a0f1a]">
+    <section id="services" className="bg-white py-14 text-[#0a0f1a] sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div ref={ref} className="space-y-8">
           <div className="max-w-2xl">

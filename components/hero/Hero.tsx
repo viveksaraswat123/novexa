@@ -34,7 +34,7 @@ export function Hero() {
       {/* Background */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#fff7ed_0%,transparent_40%),radial-gradient(circle_at_bottom_left,#eff6ff_0%,transparent_40%)]" />
 
-      <div className="relative z-10 mx-auto max-w-[1450px] px-5 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-32">
+      <div className="relative z-10 mx-auto max-w-[1450px] px-5 pb-14 pt-[132px] sm:px-6 sm:pb-20 sm:pt-[148px] lg:px-10 lg:py-32 lg:pt-[168px]">
 
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16 xl:grid-cols-[0.95fr_1.05fr]">
 

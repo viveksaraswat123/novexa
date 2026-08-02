@@ -26,7 +26,7 @@ export default function About() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="about" className="bg-white py-24 text-[#0a0f1a]">
+    <section id="about" className="bg-white py-14 text-[#0a0f1a] sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div ref={ref} className="space-y-10">
           <motion.div initial="hidden" animate={isInView ? "visible" : "hidden"} variants={containerVariants} className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
