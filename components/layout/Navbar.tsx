@@ -201,7 +201,7 @@ export function Navbar() {
                   <Mail className="h-4 w-4" /> marketing@novexa-global.in
                 </a>
                 <Link href="/contact" onClick={() => setOpen(false)} className={buttonVariants({ variant: "primary" }) + " mt-2 w-full"}>
-                  Get a Free Quote
+                  Get a Quote
                 </Link>
               </div>
             </motion.div>
