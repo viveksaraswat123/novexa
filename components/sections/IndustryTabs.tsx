@@ -101,7 +101,7 @@ export function IndustryTabs() {
               <p className="mt-4 max-w-[480px] text-[16.5px] leading-relaxed text-[var(--color-muted)]">{a.overview}</p>
 
               <div className="mt-8">
-                <div className="kicker blue mb-4">// Common challenges we solve</div>
+                <div className="kicker blue mb-4">Common challenges we solve</div>
                 <ul className="space-y-3">
                   {a.challenges.map((c) => (
                     <li key={c} className="flex items-start gap-3 text-[15px] text-[var(--color-ink)]">
@@ -115,7 +115,7 @@ export function IndustryTabs() {
 
             {/* right: sample categories */}
             <div className="bg-[#f8f9fb] p-8 sm:p-10">
-              <div className="kicker blue mb-5">// Sample categories</div>
+              <div className="kicker blue mb-5">Sample categories</div>
               <div className="grid grid-cols-1 gap-3">
                 {a.categories.map((cat) => (
                   <div

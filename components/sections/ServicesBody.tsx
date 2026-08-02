@@ -100,7 +100,7 @@ export function ServicesBody() {
           transition={{ duration: 0.5, ease }}
           className="mb-12 max-w-[600px]"
         >
-          <span className="kicker blue">// Capabilities</span>
+          <span className="kicker blue">Capabilities</span>
           <p className="mt-4 text-[17px] leading-relaxed text-[var(--color-muted)]">
             Ten services, one accountable partner - engage one, or hand us the entire brand
             execution.

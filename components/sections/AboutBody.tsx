@@ -46,7 +46,7 @@ export function AboutBody() {
         <div className="mx-auto max-w-[1200px] px-7">
           <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
             <Block>
-              <span className="kicker blue">// Our Story</span>
+              <span className="kicker blue">Our Story</span>
               <h2 className="heading mt-4 text-[clamp(26px,3.2vw,40px)] text-[var(--color-blue-deep)]">
                 A leading provider of branding, printing and POSM solutions across India.
               </h2>
@@ -97,14 +97,14 @@ export function AboutBody() {
         <div className="mx-auto max-w-[1200px] px-7">
           <div className="grid gap-10 md:grid-cols-2">
             <Block>
-              <div className="kicker blue mb-3">// Vision</div>
+              <div className="kicker blue mb-3">Vision</div>
               <p className="text-[19px] leading-relaxed text-[var(--color-ink)]">
                 To become India&apos;s most trusted branding and marketing solutions company by
                 delivering innovative and customer-focused services.
               </p>
             </Block>
             <Block i={1}>
-              <div className="kicker blue mb-3">// Mission</div>
+              <div className="kicker blue mb-3">Mission</div>
               <p className="text-[19px] leading-relaxed text-[var(--color-ink)]">
                 Deliver premium quality solutions, ensure timely execution, build long-term client
                 relationships and create impactful brand experiences.
@@ -114,7 +114,7 @@ export function AboutBody() {
 
           <div className="mt-14">
             <Block>
-              <span className="kicker blue">// What We Stand For</span>
+              <span className="kicker blue">What We Stand For</span>
             </Block>
             <div className="mt-6 grid grid-cols-1 gap-[14px] sm:grid-cols-3">
               {VALUES.map(({ icon: Icon, t, d }, i) => (
@@ -136,7 +136,7 @@ export function AboutBody() {
         <div className="mx-auto max-w-[1200px] px-7">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
             <Block>
-              <span className="kicker blue">// Our Office</span>
+              <span className="kicker blue">Our Office</span>
               <h2 className="heading mt-4 text-[clamp(24px,3vw,36px)] text-[var(--color-blue-deep)]">
                 Headquartered in Logix Technova, Noida.
               </h2>
@@ -164,7 +164,7 @@ export function AboutBody() {
       <section className="bg-[#f8f9fb] py-[clamp(64px,9vw,120px)]">
         <div className="mx-auto max-w-[1200px] px-7">
           <Block>
-            <span className="kicker blue">// PAN India Reach</span>
+            <span className="kicker blue">PAN India Reach</span>
             <h2 className="heading mt-4 max-w-[640px] text-[clamp(26px,3.2vw,40px)] text-[var(--color-blue-deep)]">
               Execution capability across every major region in India.
             </h2>

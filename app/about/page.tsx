@@ -17,7 +17,7 @@ export default function AboutPage() {
     <>
       <Navbar />
       <PageHero
-        kicker="// About Novexa"
+        kicker=""
         title="Executing ideas. Expanding brands."
         subtitle="Six years helping businesses enhance their brand visibility through innovative, high-quality and cost-effective marketing solutions across India."
       />

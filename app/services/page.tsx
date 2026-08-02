@@ -17,7 +17,7 @@ export default function ServicesPage() {
     <>
       <Navbar />
       <PageHero
-        kicker="// Services"
+        kicker=""
         title="One accountable partner, across the whole build."
         subtitle="From concept to install, our services exist to remove the handoffs - engage one, or hand us the entire brand execution."
       />
