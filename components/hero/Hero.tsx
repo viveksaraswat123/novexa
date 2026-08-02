@@ -1,8 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useRef } from "react";
 import { Magnetic } from "@/components/ui/Magnetic";
 
 const fade = {
@@ -28,8 +29,19 @@ const TRUST = [
 ];
 
 export function Hero() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const videoRadius = useTransform(scrollYProgress, [0, 1], [28, 0]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+
   return (
-    <header className="relative overflow-hidden bg-white">
+    <header ref={sectionRef} className="relative overflow-hidden bg-white">
 
       {/* Background */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#fff7ed_0%,transparent_40%),radial-gradient(circle_at_bottom_left,#eff6ff_0%,transparent_40%)]" />
@@ -42,6 +54,7 @@ export function Hero() {
           <motion.div
             initial="hidden"
             animate="show"
+            style={{ opacity: textOpacity, y: textY }}
             className="space-y-6 sm:space-y-8"
           >
 
@@ -121,33 +134,35 @@ export function Hero() {
             <motion.div
               variants={fade}
               custom={2}
-              className="grid grid-cols-3 gap-2.5 sm:gap-5"
+              className="grid max-w-md grid-cols-3 gap-2 sm:max-w-none sm:gap-4"
             >
 
               {TRUST.map(([number, label]) => (
                 <div
                   key={label}
                   className="
-                  rounded-2xl
+                  rounded-xl
                   border
                   border-slate-200
                   bg-white/80
                   backdrop-blur
-                  p-3
+                  px-2.5
+                  py-2.5
                   transition-all
                   duration-300
                   hover:-translate-y-1
                   hover:border-orange-200
                   hover:shadow-lg
-                  sm:rounded-3xl
-                  sm:p-6
+                  sm:rounded-2xl
+                  sm:px-5
+                  sm:py-4
                   "
                 >
-                  <p className="text-xl font-black text-[#0a0f1a] sm:text-4xl">
+                  <p className="text-base font-black text-[#0a0f1a] sm:text-2xl">
                     {number}
                   </p>
 
-                  <p className="mt-1 text-[10px] uppercase leading-tight tracking-[0.15em] text-[#5f6b80] sm:mt-2 sm:text-xs sm:tracking-[0.25em]">
+                  <p className="mt-0.5 text-[9px] uppercase leading-tight tracking-[0.1em] text-[#5f6b80] sm:mt-1 sm:text-[11px] sm:tracking-[0.18em]">
                     {label}
                   </p>
                 </div>
@@ -166,7 +181,10 @@ export function Hero() {
             animate="show"
             className="relative hidden lg:block"
           >
-            <div className="relative ml-auto w-full max-w-[600px] overflow-hidden rounded-[28px] bg-[#0a0f1a] shadow-[0_30px_80px_-20px_rgba(10,15,26,0.25)]">
+            <motion.div
+              style={{ scale: videoScale, borderRadius: videoRadius }}
+              className="relative ml-auto w-full max-w-[600px] origin-center overflow-hidden bg-[#0a0f1a] shadow-[0_30px_80px_-20px_rgba(10,15,26,0.25)]"
+            >
               <video
                 className="h-auto w-full"
                 src="/hero-video.mp4"
@@ -176,7 +194,7 @@ export function Hero() {
                 loop
                 playsInline
               />
-            </div>
+            </motion.div>
           </motion.div>
 
         </div>

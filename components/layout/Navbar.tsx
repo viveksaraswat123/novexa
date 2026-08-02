@@ -151,13 +151,18 @@ export function Navbar() {
                 </Link>
 
                 <div>
-                  <button
-                    onClick={() => setMobileServicesOpen((v) => !v)}
-                    className="flex w-full items-center justify-between text-[var(--color-ink)]"
-                  >
-                    Services
-                    <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${mobileServicesOpen ? "rotate-180" : ""}`} />
-                  </button>
+                  <div className="flex w-full items-center justify-between text-[var(--color-ink)]">
+                    <Link href="/services" onClick={() => setOpen(false)} className="flex-1">
+                      Services
+                    </Link>
+                    <button
+                      aria-label="Toggle services submenu"
+                      onClick={() => setMobileServicesOpen((v) => !v)}
+                      className="p-1"
+                    >
+                      <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${mobileServicesOpen ? "rotate-180" : ""}`} />
+                    </button>
+                  </div>
                   <AnimatePresence>
                     {mobileServicesOpen && (
                       <motion.div

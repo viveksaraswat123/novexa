@@ -20,7 +20,7 @@ export function ContactCTA() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="relative mx-auto max-w-[1200px] px-7"
       >
-        <span className="kicker blue">// Start a Conversation</span>
+        {/* <span className="kicker blue">// Start a Conversation</span> */}
         <h2 className="heading mx-auto mt-[18px] mb-[18px] max-w-[760px] text-[clamp(28px,4vw,44px)] text-[var(--color-blue-deep)]">
           Tell us what you need to build.
         </h2>
