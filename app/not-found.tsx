@@ -21,7 +21,7 @@ export default function NotFound() {
             Back to Home
           </Link>
           <Link href="/contact" className={buttonVariants({ variant: "ghostDark" })}>
-            Get a Free Quote
+            Get a Quote
           </Link>
         </div>
       </main>

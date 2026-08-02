@@ -32,7 +32,7 @@ export function ContactCTA() {
         <div className="flex flex-wrap justify-center gap-3">
           <Magnetic>
             <Link href="/contact" className={`${buttonVariants({ variant: "primary" })} group`}>
-              Get a Free Quote
+              Get a Quote
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </Magnetic>

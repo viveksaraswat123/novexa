@@ -124,7 +124,7 @@ export function Navbar() {
           ))}
           <Magnetic strength={0.25}>
             <Link href="/contact" className={buttonVariants({ variant: "primary", size: "sm" })}>
-              Get a Free Quote
+              Get a Quote
             </Link>
           </Magnetic>
         </div>
