@@ -34,22 +34,20 @@ export function Hero() {
       {/* Background */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#fff7ed_0%,transparent_40%),radial-gradient(circle_at_bottom_left,#eff6ff_0%,transparent_40%)]" />
 
-      <div className="relative z-10 mx-auto max-w-[1450px] px-6 py-24 lg:px-10 lg:py-32">
+      <div className="relative z-10 mx-auto max-w-[1450px] px-5 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-32">
 
-        <div className="grid items-center gap-16 lg:grid-cols-[1fr_1fr] xl:grid-cols-[0.95fr_1.05fr]">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16 xl:grid-cols-[0.95fr_1.05fr]">
 
           {/* LEFT */}
           <motion.div
             initial="hidden"
             animate="show"
-            className="space-y-8"
+            className="space-y-6 sm:space-y-8"
           >
 
             <motion.div variants={fade} custom={0}>
 
-             
-
-              <h1 className="mt-2 max-w-xl text-[clamp(28px,3.6vw,44px)] font-black leading-[1.15] tracking-[-0.03em] text-[#0a0f1a]">
+              <h1 className="max-w-xl text-[clamp(30px,7vw,44px)] font-black leading-[1.15] tracking-[-0.03em] text-[#0a0f1a]">
 
                 We turn your brand into{" "}
 
@@ -59,7 +57,7 @@ export function Hero() {
 
               </h1>
 
-              <p className="mt-6 max-w-xl text-lg leading-9 text-[#5f6b80]">
+              <p className="mt-4 max-w-xl text-base leading-7 text-[#5f6b80] sm:mt-6 sm:text-lg sm:leading-9">
 
                 POSM Manufacturing, Printing & Packaging,
                 Custom Display Units, Corporate Gifting,
@@ -76,7 +74,7 @@ export function Hero() {
             <motion.div
               variants={fade}
               custom={1}
-              className="flex flex-wrap gap-4"
+              className="flex flex-wrap gap-3 sm:gap-4"
             >
 
               <Magnetic>
@@ -88,8 +86,8 @@ export function Hero() {
                   items-center
                   rounded-full
                   bg-[#f97316]
-                  px-8
-                  py-4
+                  px-6
+                  py-3.5
                   text-sm
                   font-semibold
                   text-white
@@ -98,6 +96,8 @@ export function Hero() {
                   duration-300
                   hover:scale-[1.03]
                   hover:bg-[#ea580c]
+                  sm:px-8
+                  sm:py-4
                   "
                 >
                   Get a Free Quote
@@ -109,7 +109,7 @@ export function Hero() {
 
               <Link
                 href="/services"
-                className="inline-flex items-center rounded-full border border-slate-200 bg-white px-8 py-4 text-sm font-semibold text-[#0a0f1a] transition-all duration-300 hover:border-[#f97316] hover:bg-orange-50"
+                className="inline-flex items-center rounded-full border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-[#0a0f1a] transition-all duration-300 hover:border-[#f97316] hover:bg-orange-50 sm:px-8 sm:py-4"
               >
                 Explore Services
               </Link>
@@ -121,31 +121,33 @@ export function Hero() {
             <motion.div
               variants={fade}
               custom={2}
-              className="grid grid-cols-3 gap-5"
+              className="grid grid-cols-3 gap-2.5 sm:gap-5"
             >
 
               {TRUST.map(([number, label]) => (
                 <div
                   key={label}
                   className="
-                  rounded-3xl
+                  rounded-2xl
                   border
                   border-slate-200
                   bg-white/80
                   backdrop-blur
-                  p-6
+                  p-3
                   transition-all
                   duration-300
                   hover:-translate-y-1
                   hover:border-orange-200
                   hover:shadow-lg
+                  sm:rounded-3xl
+                  sm:p-6
                   "
                 >
-                  <p className="text-4xl font-black text-[#0a0f1a]">
+                  <p className="text-xl font-black text-[#0a0f1a] sm:text-4xl">
                     {number}
                   </p>
 
-                  <p className="mt-2 text-xs uppercase tracking-[0.25em] text-[#5f6b80]">
+                  <p className="mt-1 text-[10px] uppercase leading-tight tracking-[0.15em] text-[#5f6b80] sm:mt-2 sm:text-xs sm:tracking-[0.25em]">
                     {label}
                   </p>
                 </div>

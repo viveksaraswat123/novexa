@@ -281,7 +281,7 @@ export function ContactBody() {
         {/* ---------- info + map ---------- */}
         <div className="flex flex-col gap-[18px]">
           <div className="rounded-[28px] border border-[#e6ebf3] bg-white p-7 shadow-[0_20px_55px_rgba(10,22,40,0.06)]">
-            <span className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Direct</span>
+            {/* <span className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]"></span> */}
             <h3 className="mt-3 text-2xl font-semibold text-[#0a1628]">Let&apos;s build your brand together.</h3>
             <p className="mt-3 text-sm leading-7 text-[#5f6b80]">From concept to execution, our team helps you turn ideas into visible, memorable brand experiences.</p>
             <div className="mt-6 space-y-3">
