@@ -16,7 +16,7 @@ export default function ContactPage() {
     <>
       <Navbar />
       <PageHero
-        kicker="// Get In Touch"
+        kicker="Get In Touch"
         title="Tell us what you need to build."
         subtitle="Share your requirement and our team will get back within one business day. Prefer to talk now? Message us on WhatsApp."
       />

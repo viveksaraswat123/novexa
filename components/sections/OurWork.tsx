@@ -98,11 +98,11 @@ export default function OurWork() {
   const category = CATEGORIES[active];
 
   return (
-    <section aria-label="Our Work" className="bg-[#f8f9fb] py-24 text-[#0a0f1a]">
+    <section aria-label="Our Work" className="bg-[#f8f9fb] py-14 text-[#0a0f1a] sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div ref={ref} className="space-y-8">
           <div className="max-w-2xl">
-            <p className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Our Work</p>
+            <p className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">Our Work</p>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">
               Print, POSM, branding and gifting - delivered.
             </h2>

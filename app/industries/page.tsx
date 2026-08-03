@@ -17,7 +17,7 @@ export default function IndustriesPage() {
     <>
       <Navbar />
       <PageHero
-        kicker="// Industries"
+        kicker=""
         title="Sector expertise, not generic branding."
         subtitle="Every industry has its own rollout speed, compliance needs and finish standards. Pick yours to see how we execute for it specifically."
       />

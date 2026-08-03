@@ -11,8 +11,8 @@ import { SERVICES } from "@/components/sections/ServicesBody";
 
 const LINKS: [string, string][] = [
   ["Home", "/"],
-  ["Industries", "/industries"],
-  ["About", "/about"],
+  ["About Us", "/about"],
+  ["Contact", "/contact"],
 ];
 
 export function Navbar() {
@@ -124,7 +124,7 @@ export function Navbar() {
           ))}
           <Magnetic strength={0.25}>
             <Link href="/contact" className={buttonVariants({ variant: "primary", size: "sm" })}>
-              Get a Free Quote
+              Get a Quote
             </Link>
           </Magnetic>
         </div>
@@ -151,13 +151,18 @@ export function Navbar() {
                 </Link>
 
                 <div>
-                  <button
-                    onClick={() => setMobileServicesOpen((v) => !v)}
-                    className="flex w-full items-center justify-between text-[var(--color-ink)]"
-                  >
-                    Services
-                    <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${mobileServicesOpen ? "rotate-180" : ""}`} />
-                  </button>
+                  <div className="flex w-full items-center justify-between text-[var(--color-ink)]">
+                    <Link href="/services" onClick={() => setOpen(false)} className="flex-1">
+                      Services
+                    </Link>
+                    <button
+                      aria-label="Toggle services submenu"
+                      onClick={() => setMobileServicesOpen((v) => !v)}
+                      className="p-1"
+                    >
+                      <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${mobileServicesOpen ? "rotate-180" : ""}`} />
+                    </button>
+                  </div>
                   <AnimatePresence>
                     {mobileServicesOpen && (
                       <motion.div
@@ -196,7 +201,7 @@ export function Navbar() {
                   <Mail className="h-4 w-4" /> marketing@novexa-global.in
                 </a>
                 <Link href="/contact" onClick={() => setOpen(false)} className={buttonVariants({ variant: "primary" }) + " mt-2 w-full"}>
-                  Get a Free Quote
+                  Get a Quote
                 </Link>
               </div>
             </motion.div>
