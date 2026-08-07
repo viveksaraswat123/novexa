@@ -18,15 +18,16 @@ const reasons = [
 
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.07 } },
+  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, x: -16, scale: 0.97 },
   visible: {
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+    x: 0,
+    scale: 1,
+    transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
@@ -42,21 +43,35 @@ export default function WhyChooseUs() {
             {/* <p className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Why Choose Us</p> */}
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">WHY CHOOSE NOVEXA GLOBAL?</h2>
           </div>
-          <motion.div initial="hidden" animate={isInView ? "visible" : "hidden"} variants={containerVariants} className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-            <motion.div variants={itemVariants} className="space-y-4">
+          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <motion.div
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+              variants={containerVariants}
+              className="space-y-4"
+            >
               {reasons.map(({ label, icon: Icon }) => (
-                <div key={label} className="flex items-center gap-4 rounded-xl border border-[#e6ebf3] bg-[#f8f9fb] px-4 py-4">
+                <motion.div
+                  key={label}
+                  variants={itemVariants}
+                  className="flex items-center gap-4 rounded-xl border border-[#e6ebf3] bg-[#f8f9fb] px-4 py-4"
+                >
                   <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1e3a5f] text-[#f97316]">
                     <Icon className="h-5 w-5" />
                   </div>
                   <span className="text-base font-medium text-[#0a0f1a]">{label}</span>
-                </div>
+                </motion.div>
               ))}
             </motion.div>
-            <motion.div variants={itemVariants} className="relative min-h-[420px] overflow-hidden rounded-3xl border border-[#e6ebf3] shadow-sm">
+            <motion.div
+              initial={{ clipPath: "inset(0 100% 0 0)" }}
+              animate={isInView ? { clipPath: "inset(0 0% 0 0)" } : {}}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="relative min-h-[420px] overflow-hidden rounded-3xl border border-[#e6ebf3] shadow-sm"
+            >
               <Image src="/why-us/handshake.jpg" alt="Handshake" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

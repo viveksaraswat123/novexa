@@ -57,13 +57,13 @@ export default function About() {
             </motion.div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2"
-          >
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#e6ebf3] shadow-sm">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#e6ebf3] shadow-sm"
+            >
               <Image
                 src="/about/office-1.jpg"
                 alt="Novexa Global office - Logix Technova, Noida"
@@ -71,8 +71,13 @@ export default function About() {
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
               />
-            </div>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#e6ebf3] shadow-sm">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#e6ebf3] shadow-sm"
+            >
               <Image
                 src="/about/office-2.jpg"
                 alt="Novexa Global office building"
@@ -80,8 +85,8 @@ export default function About() {
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
               />
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
