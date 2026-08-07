@@ -22,6 +22,7 @@ export const SERVICES = [
     body: "Point-of-sale materials designed and manufactured to convert footfall, from single outlets to national chains.",
     includes: ["Counter-top & floor display units", "Acrylic, metal & MDF displays", "Standees, canopies & racks"],
     pairsWith: ["retail-indoor-outdoor-branding", "custom-display-units", "printing-packaging", "events-activations"],
+    images: ["/posm/counter-top.jpg", "/posm/floor-display.jpg", "/posm/standees.jpg"],
   },
   {
     icon: Printer,
@@ -30,6 +31,7 @@ export const SERVICES = [
     body: "Premium print production for every touchpoint, from brochures to retail-ready packaging.",
     includes: ["Brochures, flyers & catalogues", "Labels & packaging boxes", "Visiting cards & promo material"],
     pairsWith: ["posm-solutions", "corporate-gifting", "retail-indoor-outdoor-branding", "brand-partnerships"],
+    images: ["/printing/brochures.jpg", "/printing/flyers.png", "/printing/packaging-boxes.jpg"],
   },
   {
     icon: Building2,
@@ -38,6 +40,7 @@ export const SERVICES = [
     body: "Office, showroom, mall and vehicle branding that puts your identity in front of the people who matter.",
     includes: ["Office & reception branding", "Showroom & mall branding", "Wall graphics & glass branding"],
     pairsWith: ["posm-solutions", "custom-display-units", "printing-packaging", "events-activations"],
+    images: ["/retail/office-branding.jpg", "/retail/showroom-branding.jpg", "/retail/mall-branding.jpg"],
   },
   {
     icon: MonitorPlay,
@@ -46,6 +49,7 @@ export const SERVICES = [
     body: "Bespoke display and fixture design for brands that need something off the standard catalogue.",
     includes: ["Concept design & prototyping", "Material selection & fabrication", "PAN-India installation"],
     pairsWith: ["posm-solutions", "retail-indoor-outdoor-branding", "events-activations", "printing-packaging"],
+    images: ["/posm/acrylic-display.jpg", "/posm/mdf-display.jpg", "/posm/product-display-units.jpg"],
   },
   {
     icon: ShoppingBag,
@@ -54,6 +58,7 @@ export const SERVICES = [
     body: "Creator partnerships that put your brand in front of the right audience, backed by clear reporting.",
     includes: ["Creator sourcing & vetting", "Campaign planning & briefs", "Performance tracking & reporting"],
     pairsWith: ["social-strategy-content", "events-activations", "orm", "brand-partnerships"],
+    images: ["/marketing/influencer-content.jpg", "/marketing/social-planning.jpg"],
   },
   {
     icon: LayoutGrid,
@@ -62,6 +67,7 @@ export const SERVICES = [
     body: "Product launches, road shows and mall activations planned and executed end to end.",
     includes: ["Product launches", "Road shows & mall activations", "Exhibition stalls & corporate events"],
     pairsWith: ["posm-solutions", "retail-indoor-outdoor-branding", "influencer-marketing", "corporate-gifting"],
+    images: ["/events/product-launch.jpg", "/events/exhibition.jpg", "/events/road-shows.jpg"],
   },
   {
     icon: Printer,
@@ -70,6 +76,7 @@ export const SERVICES = [
     body: "Co-branded initiatives and strategic tie-ups that expand your reach without diluting your identity.",
     includes: ["Partner identification", "Co-branded campaign design", "Contract & execution support"],
     pairsWith: ["influencer-marketing", "events-activations", "social-strategy-content", "printing-packaging"],
+    images: ["/marketing/handshake-meeting.jpg", "/marketing/social-planning.jpg"],
   },
   {
     icon: UsersRound,
@@ -78,6 +85,7 @@ export const SERVICES = [
     body: "A content engine built around your brand voice, planned and produced for consistent output.",
     includes: ["Content calendars & strategy", "Photo & video production", "Copywriting & captions"],
     pairsWith: ["influencer-marketing", "orm", "brand-partnerships", "events-activations"],
+    images: ["/marketing/social-planning.jpg", "/marketing/influencer-content.jpg"],
   },
   {
     icon: Megaphone,
@@ -86,6 +94,7 @@ export const SERVICES = [
     body: "Active monitoring and response so your brand's online presence stays accurate and trustworthy.",
     includes: ["Review & mention monitoring", "Response management", "Sentiment reporting"],
     pairsWith: ["social-strategy-content", "influencer-marketing", "brand-partnerships"],
+    images: ["/marketing/orm-dashboard.jpg"],
   },
   {
     icon: Gift,
@@ -94,6 +103,7 @@ export const SERVICES = [
     body: "Premium, branded gifting that leaves a lasting impression on clients, partners and teams.",
     includes: ["Custom-branded merchandise", "Festive & milestone gifting", "Employee & client recognition"],
     pairsWith: ["printing-packaging", "events-activations", "posm-solutions", "retail-indoor-outdoor-branding"],
+    images: ["/gifting/corporate-hampers.jpg", "/gifting/branded-merchandise.jpg"],
   },
 ];
 

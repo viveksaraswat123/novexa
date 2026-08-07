@@ -36,7 +36,10 @@ export default function About() {
                 Building brands that stay memorable.
               </h2>
               <p className="mt-5 text-lg leading-8 text-[#5f6b80]">
-                We are a leading provider of branding, printing, retail branding, POSM manufacturing, corporate gifting, promotional products and event activation solutions.
+                We are a leading provider of branding and marketing solutions - spanning printing
+                &amp; packaging, POSM manufacturing, retail and outdoor branding, custom display
+                units, corporate gifting, and event activations, alongside influencer marketing,
+                brand partnerships, social strategy and online reputation management.
               </p>
               <p className="mt-4 text-lg leading-8 text-[#5f6b80]">
                 We help businesses enhance their brand visibility through innovative, high-quality and cost-effective marketing solutions across India.
