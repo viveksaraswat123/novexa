@@ -38,12 +38,12 @@ function Card({
   return (
     <motion.div
       style={{ opacity, scale, y }}
-      className="rounded-2xl border border-[#e6ebf3] bg-[#f8f9fb] p-6 text-center shadow-sm transition-shadow duration-300 hover:shadow-md"
+      className="rounded-xl border border-[#e6ebf3] bg-[#f8f9fb] p-3.5 text-center shadow-sm transition-shadow duration-300 hover:shadow-md sm:rounded-2xl sm:p-6"
     >
-      <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full ${index % 2 === 0 ? "bg-[#1e3a5f] text-white" : "bg-[#f97316] text-white"}`}>
-        <Icon className="h-6 w-6" />
+      <div className={`mx-auto flex h-10 w-10 items-center justify-center rounded-full sm:h-14 sm:w-14 ${index % 2 === 0 ? "bg-[#1e3a5f] text-white" : "bg-[#f97316] text-white"}`}>
+        <Icon className="h-4.5 w-4.5 sm:h-6 sm:w-6" />
       </div>
-      <h3 className="mt-4 text-sm font-semibold text-[#0a0f1a]">{title}</h3>
+      <h3 className="mt-2.5 text-[12.5px] font-semibold leading-tight text-[#0a0f1a] sm:mt-4 sm:text-sm">{title}</h3>
     </motion.div>
   );
 }
@@ -57,15 +57,15 @@ export default function Services() {
 
   return (
     <section id="services" ref={pinRef} className="relative bg-white" style={{ height: "200vh" }}>
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden py-14 text-[#0a0f1a] sm:py-20">
-        <div className="mx-auto w-full max-w-6xl px-6 lg:px-8">
+      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-y-auto overflow-x-hidden py-8 text-[#0a0f1a] sm:overflow-hidden sm:py-14 lg:py-20">
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">Our Services</p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#0a0f1a] sm:mt-4 sm:text-3xl md:text-4xl">
               From strategy to execution, we cover every touchpoint.
             </h2>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-5">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 md:grid-cols-5">
             {services.map(({ icon, title }, index) => (
               <Card key={title} icon={icon} title={title} index={index} progress={scrollYProgress} />
             ))}
