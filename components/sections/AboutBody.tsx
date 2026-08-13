@@ -52,8 +52,10 @@ export function AboutBody() {
               </h2>
               <div className="mt-5 space-y-4 text-[16.5px] leading-relaxed text-[var(--color-muted)]">
                 <p>
-                  Novexa Global is a branding, printing, retail branding, POSM manufacturing,
-                  corporate gifting, promotional products and event activation company. We started
+                  Novexa Global is a branding and marketing solutions company - spanning printing
+                  &amp; packaging, POSM manufacturing, retail and outdoor branding, custom display
+                  units, corporate gifting and event activations, alongside influencer marketing,
+                  brand partnerships, social strategy and online reputation management. We started
                   with a simple observation: brands don&apos;t lose visibility because the idea was
                   weak - they lose it in execution, in the gap between a design and a finished
                   display, between a brief and a nationwide rollout.

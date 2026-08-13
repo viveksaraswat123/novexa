@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { useRef, useState } from "react";
 
@@ -23,6 +24,8 @@ const clients: ClientLogo[] = [
 
 export default function Clients() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(stripRef, { once: true, margin: "-40px" });
   const loop = [...clients, ...clients];
 
   return (
@@ -41,7 +44,11 @@ export default function Clients() {
         </div>
       </div>
 
-      <div
+      <motion.div
+        ref={stripRef}
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={isInView ? { opacity: 1, scale: 1 } : {}}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="group/track relative mt-10 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
         onMouseEnter={() => trackRef.current?.style.setProperty("animation-play-state", "paused")}
         onMouseLeave={() => trackRef.current?.style.setProperty("animation-play-state", "running")}
@@ -59,7 +66,7 @@ export default function Clients() {
             </div>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       <style>{`
         @keyframes clients-scroll {

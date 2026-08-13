@@ -1,130 +1,68 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { useRef } from "react";
-import { Printer, ShoppingCart, Store, PartyPopper, Gift } from "lucide-react";
+import { Check } from "lucide-react";
+import { SERVICES } from "@/components/sections/ServicesBody";
 
-type WorkItem = { label: string; src: string };
+const ease = [0.22, 1, 0.36, 1] as const;
 
-const CATEGORIES: { key: string; label: string; icon: typeof Printer; items: WorkItem[] }[] = [
-  {
-    key: "printing",
-    label: "Printing",
-    icon: Printer,
-    items: [
-      { label: "Brochures", src: "/printing/brochures.jpg" },
-      { label: "Flyers", src: "/printing/flyers.jpg" },
-      { label: "Catalogues", src: "/printing/catalogues.jpg" },
-      { label: "Posters", src: "/printing/posters.jpg" },
-      { label: "Danglers", src: "/printing/danglers.jpg" },
-      { label: "Stickers", src: "/printing/stickers.jpg" },
-      { label: "Labels", src: "/printing/labels.jpg" },
-      { label: "Packaging Boxes", src: "/printing/packaging-boxes.jpg" },
-      { label: "Visiting Cards", src: "/printing/visiting-cards.jpg" },
-      { label: "Promotional Materials", src: "/printing/promotional-materials.jpg" },
-    ],
-  },
-  {
-    key: "posm",
-    label: "POSM",
-    icon: ShoppingCart,
-    items: [
-      { label: "Counter Top Units", src: "/posm/counter-top.jpg" },
-      { label: "Floor Display Units", src: "/posm/floor-display.jpg" },
-      { label: "Acrylic Display", src: "/posm/acrylic-display.jpg" },
-      { label: "Metal Display", src: "/posm/metal-display.jpg" },
-      { label: "MDF Display", src: "/posm/mdf-display.jpg" },
-      { label: "Standees", src: "/posm/standees.jpg" },
-      { label: "Canopies", src: "/posm/canopies.jpg" },
-      { label: "Display Racks", src: "/posm/display-racks.jpg" },
-      { label: "Product Display Units", src: "/posm/product-display-units.jpg" },
-    ],
-  },
-  {
-    key: "retail",
-    label: "Retail & Store Branding",
-    icon: Store,
-    items: [
-      { label: "Office Branding", src: "/retail/office-branding.jpg" },
-      { label: "Wall Graphics", src: "/retail/wall-graphics.jpg" },
-      { label: "Glass Branding", src: "/retail/glass-branding.jpg" },
-      { label: "Reception Branding", src: "/retail/reception-branding.jpg" },
-      { label: "Retail Branding", src: "/retail/retail-branding.jpg" },
-      { label: "Showroom Branding", src: "/retail/showroom-branding.jpg" },
-      { label: "Vehicle Branding", src: "/retail/vehicle-branding.jpg" },
-      { label: "Mall Branding", src: "/retail/mall-branding.jpg" },
-    ],
-  },
-  {
-    key: "events",
-    label: "Events & Activations",
-    icon: PartyPopper,
-    items: [
-      { label: "Product Launch", src: "/events/product-launch.jpg" },
-      { label: "Exhibition Stall", src: "/events/exhibition.jpg" },
-      { label: "Road Shows", src: "/events/road-shows.jpg" },
-      { label: "Mall Activation", src: "/events/mall-activation.jpg" },
-    ],
-  },
-  {
-    key: "gifting",
-    label: "Corporate Gifting",
-    icon: Gift,
-    items: [
-      { label: "Corporate Gifting", src: "/posm/counter-top.jpg" },
-      { label: "Promotional Merchandise", src: "/printing/promotional-materials.jpg" },
-      { label: "Customized Gifts", src: "/printing/visiting-cards.jpg" },
-      { label: "Employee & Client Gifts", src: "/why-us/handshake.jpg" },
-    ],
-  },
-];
+/** Verifies an image URL actually loads before rendering it in the grid. */
+function useLoadableImages(srcs: string[]) {
+  const [loaded, setLoaded] = useState<string[]>([]);
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.06 } },
-};
+  useEffect(() => {
+    let cancelled = false;
+    setLoaded([]);
+    srcs.forEach((src) => {
+      const img = new window.Image();
+      img.onload = () => {
+        if (!cancelled) setLoaded((prev) => (prev.includes(src) ? prev : [...prev, src]));
+      };
+      img.src = src;
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [srcs]);
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const } },
-};
+  // preserve original ordering
+  return srcs.filter((s) => loaded.includes(s));
+}
 
 export default function OurWork() {
   const [active, setActive] = useState(0);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const category = CATEGORIES[active];
+  const service = SERVICES[active];
+  const images = useLoadableImages(service.images);
 
   return (
-    <section aria-label="Our Work" className="bg-[#f8f9fb] py-14 text-[#0a0f1a] sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <div ref={ref} className="space-y-8">
+    <section aria-label="Our Work" className="bg-[#f8f9fb] py-10 text-[#0a0f1a] sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+        <div className="space-y-6 sm:space-y-8">
           <div className="max-w-2xl">
             <p className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">Our Work</p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">
-              Print, POSM, branding and gifting - delivered.
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#0a0f1a] sm:mt-4 sm:text-3xl md:text-4xl">
+              Ten services, one accountable partner.
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((cat, i) => {
-              const Icon = cat.icon;
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
+            {SERVICES.map(({ icon: Icon, slug, title }, i) => {
               const on = i === active;
               return (
                 <button
-                  key={cat.key}
+                  key={slug}
                   onClick={() => setActive(i)}
                   className={[
-                    "inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[14px] font-medium transition-all duration-200",
+                    "inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-[12.5px] font-medium transition-all duration-200 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[14px]",
                     on
                       ? "border-[#1e3a5f] bg-[#1e3a5f] text-white shadow-[0_6px_18px_rgba(30,58,95,.25)]"
                       : "border-[#e6ebf3] bg-white text-[#5b6477] hover:border-[#1e3a5f] hover:text-[#0a0f1a]",
                   ].join(" ")}
                 >
                   <Icon className="h-4 w-4" strokeWidth={1.7} />
-                  {cat.label}
+                  {title}
                 </button>
               );
             })}
@@ -132,25 +70,51 @@ export default function OurWork() {
 
           <AnimatePresence mode="wait">
             <motion.div
-              key={category.key}
-              initial="hidden"
-              animate={isInView ? "visible" : "hidden"}
+              key={service.slug}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              variants={containerVariants}
-              className="grid grid-cols-2 gap-4 md:grid-cols-5"
+              transition={{ duration: 0.35, ease }}
+              className="overflow-hidden rounded-2xl border border-[#e6ebf3] bg-white shadow-sm"
             >
-              {category.items.map((item) => (
-                <motion.div
-                  key={item.label}
-                  variants={itemVariants}
-                  className="overflow-hidden rounded-2xl border border-[#e6ebf3] bg-white shadow-sm"
-                >
-                  <div className="relative aspect-square w-full bg-[#1a2a42]">
-                    <Image src={item.src} alt={item.label} fill sizes="(max-width: 768px) 50vw, 20vw" className="object-cover" />
+              <div className={`grid gap-6 p-8 sm:p-10 ${images.length > 0 ? "lg:grid-cols-[1fr_1.1fr] lg:items-center" : ""}`}>
+                <div>
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-blue-100)] text-[var(--color-blue)]">
+                    <service.icon className="h-7 w-7" strokeWidth={1.6} />
                   </div>
-                  <div className="bg-white px-3 py-3 text-center text-sm font-semibold text-[#0a0f1a]">{item.label}</div>
-                </motion.div>
-              ))}
+                  <h3 className="mt-5 text-xl font-semibold text-[#0a0f1a]">{service.title}</h3>
+                  <p className="mt-2 max-w-md text-[15px] leading-relaxed text-[#5f6b80]">{service.body}</p>
+                  <ul className="mt-5 space-y-2">
+                    {service.includes.map((it) => (
+                      <li key={it} className="flex items-center gap-2.5 text-[13.5px] text-[#0a0f1a]">
+                        <Check className="h-4 w-4 shrink-0 text-[var(--color-orange-deep)]" strokeWidth={2.2} />
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {images.length > 0 && (
+                  <div className={`grid gap-3 ${images.length === 1 ? "grid-cols-1" : images.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+                    {images.map((src, i) => (
+                      <div
+                        key={src}
+                        className={`relative overflow-hidden rounded-xl border border-[#e6ebf3] ${
+                          images.length === 3 && i === 0 ? "col-span-2 aspect-[2/1] sm:col-span-1 sm:aspect-square" : "aspect-square"
+                        }`}
+                      >
+                        <Image
+                          src={src}
+                          alt={`${service.title} example ${i + 1}`}
+                          fill
+                          sizes="(max-width: 768px) 33vw, 220px"
+                          className="object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </motion.div>
           </AnimatePresence>
         </div>
