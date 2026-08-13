@@ -71,6 +71,8 @@ export function ContactBody() {
   const [step, setStep] = useState(0);
   const [data, setData] = useState<Data>(EMPTY);
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const set = (k: keyof Data, v: string) => setData((d) => ({ ...d, [k]: v }));
 
   const specWords = wordCount(data.specs);
@@ -87,11 +89,21 @@ export function ContactBody() {
   }, [step]);
 
   async function submit() {
-    // Wire this to the FastAPI backend, e.g.:
-    // await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/leads`, {
-    //   method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
-    // });
-    setSent(true);
+    setSubmitting(true);
+    setSubmitError(false);
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      setSent(true);
+    } catch {
+      setSubmitError(true);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -242,6 +254,11 @@ export function ContactBody() {
                       <p className="mt-4 font-[family-name:var(--font-mono)] text-[11px] tracking-[0.04em] text-[var(--color-muted)]">
                         YOUR DETAILS STAY PRIVATE · NO OBLIGATION
                       </p>
+                      {submitError && (
+                        <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-[13px] text-red-600">
+                          Something went wrong sending your request. Please try again, or message us on WhatsApp.
+                        </p>
+                      )}
                     </div>
                   )}
                 </motion.div>
@@ -266,11 +283,11 @@ export function ContactBody() {
                   </button>
                 ) : (
                   <button
-                    disabled={!canSend}
+                    disabled={!canSend || submitting}
                     onClick={submit}
                     className={`${buttonVariants({ variant: "primary" })} disabled:cursor-not-allowed disabled:opacity-40`}
                   >
-                    Submit <ArrowRight className="h-4 w-4" />
+                    {submitting ? "Sending…" : "Submit"} <ArrowRight className="h-4 w-4" />
                   </button>
                 )}
               </div>
