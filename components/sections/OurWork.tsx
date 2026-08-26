@@ -36,8 +36,20 @@ export default function OurWork() {
   const service = SERVICES[active];
   const images = useLoadableImages(service.images);
 
+  useEffect(() => {
+    const applyHash = () => {
+      const hash = window.location.hash.replace("#our-work-", "");
+      if (!hash) return;
+      const i = SERVICES.findIndex((s) => s.slug === hash);
+      if (i !== -1) setActive(i);
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, []);
+
   return (
-    <section aria-label="Our Work" className="bg-[#f8f9fb] py-10 text-[#0a0f1a] sm:py-20 lg:py-24">
+    <section id="our-work" aria-label="Our Work" className="scroll-mt-24 bg-[#f8f9fb] py-10 text-[#0a0f1a] sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="space-y-6 sm:space-y-8">
           <div className="max-w-2xl">
@@ -53,7 +65,10 @@ export default function OurWork() {
               return (
                 <button
                   key={slug}
-                  onClick={() => setActive(i)}
+                  onClick={() => {
+                    setActive(i);
+                    history.replaceState(null, "", `#our-work-${slug}`);
+                  }}
                   className={[
                     "inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-[12.5px] font-medium transition-all duration-200 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[14px]",
                     on

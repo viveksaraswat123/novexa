@@ -24,8 +24,8 @@ const fade = {
 
 const TRUST = [
   ["6+", "Years Executing"],
-  ["100+", "Clients"],
-  ["24+", "States Covered"],
+  ["50+", "Clients"],
+  ["16+", "States Covered"],
 ];
 
 export function Hero() {
@@ -62,12 +62,11 @@ export function Hero() {
 
               <h1 className="max-w-xl text-[clamp(30px,7vw,44px)] font-black leading-[1.15] tracking-[-0.03em] text-[#0a0f1a]">
 
-                We turn your brand into{" "}
+                Your end-to-end branding and manufacturing partner{" "}
 
                 <span className="text-[#f97316]">
-                  something people remember.
+                  from concept to installation, across India.
                 </span>
-
               </h1>
 
               <p className="mt-4 max-w-xl text-base leading-7 text-[#5f6b80] sm:mt-6 sm:text-lg sm:leading-9">
@@ -75,7 +74,7 @@ export function Hero() {
                 POSM Manufacturing, Printing & Packaging,
                 Custom Display Units, Corporate Gifting,
                 and Event & Campaign Activations -
-                One execution partner from concept to installation,
+                one execution partner from concept to installation,
                 delivering across PAN India.
 
               </p>

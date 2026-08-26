@@ -73,3 +73,30 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+/* blog post content -------------------------------------------- */
+.prose-blog {
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: var(--color-ink);
+}
+.prose-blog h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: 24px;
+  color: var(--color-blue-deep);
+  margin: 2.2em 0 0.6em;
+}
+.prose-blog h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--color-blue-deep);
+  margin: 1.8em 0 0.5em;
+}
+.prose-blog p { margin: 1em 0; }
+.prose-blog ul, .prose-blog ol { margin: 1em 0; padding-left: 1.4em; }
+.prose-blog li { margin: 0.4em 0; }
+.prose-blog strong { color: var(--color-blue-deep); font-weight: 600; }
+.prose-blog a { color: var(--color-blue-int); text-decoration: underline; text-underline-offset: 2px; }

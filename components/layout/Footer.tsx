@@ -7,6 +7,7 @@ const NAV_LINKS: [string, string][] = [
   ["Services", "/services"],
   ["Industries", "/industries"],
   ["About Us", "/about"],
+  ["Blog", "/blog"],
   ["Contact", "/contact"],
 ];
 
@@ -17,10 +18,10 @@ const SERVICE_LINKS: [string, string][] = [
   ["Corporate Gifting", "/services#corporate-gifting"],
 ];
 
-const SOCIALS: { label: string; href: string; icon: typeof Linkedin; hoverBg: string }[] = [
-  { label: "LinkedIn", href: "#", icon: Linkedin, hoverBg: "hover:bg-[#0A66C2] hover:border-[#0A66C2]" },
-  { label: "Facebook", href: "https://www.facebook.com/share/1DFHcaNn6L/", icon: Facebook, hoverBg: "hover:bg-[#1877F2] hover:border-[#1877F2]" },
-  { label: "Instagram", href: "https://www.instagram.com/novexa.global2021?igsh=cmx4d2M2YjJudGcx", icon: Instagram, hoverBg: "hover:bg-gradient-to-tr hover:from-[#feda75] hover:via-[#d62976] hover:to-[#4f5bd5] hover:border-[#d62976]" },
+const SOCIALS: { label: string; href: string; icon: typeof Linkedin; bg: string }[] = [
+  { label: "LinkedIn", href: "#", icon: Linkedin, bg: "bg-[#0A66C2] border-[#0A66C2]" },
+  { label: "Facebook", href: "https://www.facebook.com/share/1DFHcaNn6L/", icon: Facebook, bg: "bg-[#1877F2] border-[#1877F2]" },
+  { label: "Instagram", href: "https://www.instagram.com/novexa.global2021?igsh=cmx4d2M2YjJudGcx", icon: Instagram, bg: "bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#4f5bd5] border-[#d62976]" },
 ];
 
 export function Footer() {
@@ -38,14 +39,14 @@ export function Footer() {
               executed end to end across India.
             </p>
             <div className="mt-5 flex gap-3">
-              {SOCIALS.map(({ label, href, icon: Icon, hoverBg }) => (
+              {SOCIALS.map(({ label, href, icon: Icon, bg }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className={`flex h-9 w-9 items-center justify-center rounded-full border border-[#1a2a42] text-[#8a9ab5] transition-all duration-200 hover:text-white ${hoverBg}`}
+                  className={`flex h-9 w-9 items-center justify-center rounded-full border text-white transition-transform duration-200 hover:scale-110 ${bg}`}
                 >
                   <Icon className="h-4 w-4" />
                 </a>

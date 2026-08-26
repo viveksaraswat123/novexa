@@ -12,8 +12,8 @@ const reveal = {
 
 const STATS = [
   ["6+", "Years operating"],
-  ["100+", "Clients"],
-  ["24+", "States covered"],
+  ["50+", "Clients"],
+  ["16+", "States covered"],
   ["500+", "Projects delivered"],
 ];
 

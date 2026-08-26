@@ -12,6 +12,7 @@ import { SERVICES } from "@/components/sections/ServicesBody";
 const LINKS: [string, string][] = [
   ["Home", "/"],
   ["About Us", "/about"],
+  ["Blog", "/blog"],
   ["Contact", "/contact"],
 ];
 

@@ -19,7 +19,7 @@ export default function AboutPage() {
       <PageHero
         kicker=""
         title="Executing ideas. Expanding brands."
-        subtitle="Six years helping businesses enhance their brand visibility through innovative, high-quality and cost-effective marketing solutions across India."
+        subtitle="Six-plus years helping businesses enhance their brand visibility through innovative, high-quality and cost-effective marketing solutions across India."
       />
       <AboutBody />
       <ContactCTA />
