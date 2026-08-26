@@ -12,14 +12,14 @@ type ClientLogo = {
 const clients: ClientLogo[] = [
   { name: "Kohler", src: "/logos/kohler.png" },
   { name: "Globus Spirits", src: "/logos/globus-spirits.png" },
-  { name: "Dish TV", src: "/logos/dish-tv.png" },
   { name: "NDTV", src: "/logos/ndtv.png" },
   { name: "News18 Hindi", src: "/logos/news18-hindi.png" },
   { name: "Sparsh Pearl", src: "/logos/sparsh-pearl.png" },
   { name: "The Muthoot Group", src: "/logos/muthoot-group.png" },
-  { name: "BharatPe", src: "/logos/bharatpe.png" },
-  { name: "Sonalika International", src: "/logos/sonalika-international.png" },
   { name: "Adani", src: "/logos/adani.png" },
+  { name: "Air India Express", src: "/logos/air-india-express.png" },
+  { name: "Cinepolis", src: "/logos/cinepolis.png" },
+  { name: "IANS", src: "/logos/ians.png" },
 ];
 
 export default function Clients() {

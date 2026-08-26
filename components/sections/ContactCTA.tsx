@@ -48,7 +48,7 @@ export function ContactCTA() {
         </div>
 
         <p className="mt-5 font-[family-name:var(--font-mono)] text-[11.5px] tracking-[0.06em] text-[var(--color-muted)]">
-          ~FAST RESPONSE · YOUR DETAILS STAY PRIVATE · NO OBLIGATION
+          FAST RESPONSE · YOUR DETAILS STAY PRIVATE · NO OBLIGATION
         </p>
       </motion.div>
     </section>
