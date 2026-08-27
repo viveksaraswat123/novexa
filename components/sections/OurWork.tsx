@@ -14,11 +14,13 @@ function useLoadableImages(srcs: string[]) {
 
   useEffect(() => {
     let cancelled = false;
-    setLoaded([]);
+    const found: string[] = [];
     srcs.forEach((src) => {
       const img = new window.Image();
       img.onload = () => {
-        if (!cancelled) setLoaded((prev) => (prev.includes(src) ? prev : [...prev, src]));
+        if (cancelled) return;
+        found.push(src);
+        setLoaded([...found]);
       };
       img.src = src;
     });
@@ -92,7 +94,7 @@ export default function OurWork() {
               transition={{ duration: 0.35, ease }}
               className="overflow-hidden rounded-2xl border border-[#e6ebf3] bg-white shadow-sm"
             >
-              <div className={`grid gap-6 p-8 sm:p-10 ${images.length > 0 ? "lg:grid-cols-[1fr_1.1fr] lg:items-center" : ""}`}>
+              <div className={`grid gap-8 p-8 sm:p-10 ${images.length > 0 ? "lg:grid-cols-[0.9fr_1.3fr] lg:items-center" : ""}`}>
                 <div>
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-blue-100)] text-[var(--color-blue)]">
                     <service.icon className="h-7 w-7" strokeWidth={1.6} />
@@ -110,26 +112,18 @@ export default function OurWork() {
                 </div>
 
                 {images.length > 0 && (
-                  <div className={`grid gap-3 ${images.length === 1 ? "grid-cols-1" : images.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+                  <div
+                    className="grid gap-3"
+                    style={{ gridTemplateColumns: `repeat(${images.length}, minmax(0, 1fr))` }}
+                  >
                     {images.map((src, i) => (
-                      <div
-                        key={src}
-                        className={`relative overflow-hidden rounded-xl border border-[#e6ebf3] ${
-                          images.length === 3 && i === 0 ? "col-span-2 aspect-[2/1] sm:col-span-1 sm:aspect-square" : "aspect-square"
-                        }`}
-                      >
+                      <div key={src} className="group/img relative aspect-square overflow-hidden rounded-xl border border-[#e6ebf3]">
                         <Image
                           src={src}
                           alt={`${service.title} example ${i + 1}`}
                           fill
-                          sizes={
-                            images.length === 1
-                              ? "(max-width: 1024px) 90vw, 45vw"
-                              : images.length === 2
-                                ? "(max-width: 1024px) 45vw, 22vw"
-                                : "(max-width: 768px) 45vw, 20vw"
-                          }
-                          className="object-cover"
+                          sizes="(max-width: 768px) 30vw, 320px"
+                          className="object-cover transition-transform duration-300 ease-out group-hover/img:scale-125"
                         />
                       </div>
                     ))}

@@ -19,7 +19,7 @@ export function Process() {
     <section id="process" className="bg-[var(--color-navy)] py-[clamp(72px,11vw,140px)] text-white">
       <div className="mx-auto max-w-[1200px] px-7">
         <div className="mb-[54px] max-w-[620px]">
-          <span className="kicker">// The Process</span>
+          <span className="kicker">{"// The Process"}</span>
           <h2 className="heading mt-4 text-[clamp(28px,3.6vw,46px)] text-white">
             A clear path from brief to installed.
           </h2>

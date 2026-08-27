@@ -9,7 +9,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 const SERVICES = ["Branding", "Printing", "POSM", "Corporate Gifting", "Events & Activations", "Not sure yet"];
 const REGIONS = ["Delhi NCR", "North India", "Pan India", "International", "Not sure"];
-const VOLUMES = ["0-100", "500-1000", "1000-5000", "5000-20000", "Custom"];
+const VOLUMES = ["0-100", "100-500", "500-1000", "1000-5000", "5000+", "Custom"];
 const TIMELINES = ["ASAP", "1–2 weeks", "2–4 weeks", "Exploring"];
 const MAX_SPEC_WORDS = 200;
 

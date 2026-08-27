@@ -41,7 +41,7 @@ export default function WhyChooseUs() {
         <div ref={ref} className="space-y-8">
           <div className="max-w-2xl">
             {/* <p className="text-[1.05rem] font-semibold uppercase tracking-[0.2em] text-[#4a7fa5]">// Why Choose Us</p> */}
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">WHY CHOOSE NOVEXA GLOBAL?</h2>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#0a0f1a] md:text-4xl">Why choose Novexa Global?</h2>
           </div>
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
             <motion.div

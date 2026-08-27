@@ -57,6 +57,7 @@ function Scene({
   const tmp = useMemo(() => new THREE.Vector3(), []);
   const camDir = useMemo(() => new THREE.Vector3(), []);
 
+  /* eslint-disable react-hooks/purity -- one-time imperative Three.js scene build, not a render path */
   const built = useMemo(() => {
     const mobile = typeof window !== "undefined" && window.innerWidth < 768;
     const dotTex = radialTex("rgba(255,255,255,1)", "rgba(255,255,255,0)");
@@ -216,6 +217,7 @@ function Scene({
 
     return { core, dots, grat, atmo, hubGroup, nodes, arcGroup, pulses, stars };
   }, []);
+  /* eslint-enable react-hooks/purity */
 
   useFrame((state, delta) => {
     const g = globeRef.current;
@@ -310,6 +312,7 @@ export default function Globe() {
     try {
       const c = document.createElement("canvas");
       const ctx = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time synchronous capability check on mount
       setWebglSupported(!!ctx);
     } catch (e) {
       setWebglSupported(false);
