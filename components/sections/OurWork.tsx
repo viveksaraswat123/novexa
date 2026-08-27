@@ -122,7 +122,13 @@ export default function OurWork() {
                           src={src}
                           alt={`${service.title} example ${i + 1}`}
                           fill
-                          sizes="(max-width: 768px) 33vw, 220px"
+                          sizes={
+                            images.length === 1
+                              ? "(max-width: 1024px) 90vw, 45vw"
+                              : images.length === 2
+                                ? "(max-width: 1024px) 45vw, 22vw"
+                                : "(max-width: 768px) 45vw, 20vw"
+                          }
                           className="object-cover"
                         />
                       </div>

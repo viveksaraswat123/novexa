@@ -69,7 +69,7 @@ export default function WhyChooseUs() {
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="relative min-h-[420px] overflow-hidden rounded-3xl border border-[#e6ebf3] shadow-sm"
             >
-              <Image src="/why-us/handshake.jpg" alt="Handshake" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
+              <Image src="/why-us/handshake.png" alt="Handshake" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
             </motion.div>
           </div>
         </div>

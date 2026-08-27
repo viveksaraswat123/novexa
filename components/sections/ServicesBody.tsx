@@ -85,7 +85,7 @@ export const SERVICES = [
     body: "A content engine built around your brand voice, planned and produced for consistent output.",
     includes: ["Content calendars & strategy", "Photo & video production", "Copywriting & captions"],
     pairsWith: ["influencer-marketing", "orm", "brand-partnerships", "events-activations"],
-    images: ["/marketing/social-planning.png", "/marketing/influencer-content.png"],
+    images: ["/marketing/content-calendar.png", "/marketing/copywriting-desk.png"],
   },
   {
     icon: Megaphone,
