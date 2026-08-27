@@ -55,14 +55,16 @@ export default function Clients() {
       >
         <div
           ref={trackRef}
-          className="flex w-max gap-4 px-6 [animation:clients-scroll_32s_linear_infinite] lg:px-8"
+          className="flex w-max gap-4 px-6 py-3 [animation:clients-scroll_32s_linear_infinite] lg:px-8"
         >
           {loop.map((client, i) => (
             <div
               key={`${client.name}-${i}`}
-              className="group aspect-[3/2] w-[200px] shrink-0 overflow-hidden rounded-xl border border-[#e6ebf3] bg-[#f8f9fb] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#d7e0ee] hover:shadow-md sm:w-[220px]"
+              className="group aspect-[3/2] w-[200px] shrink-0 rounded-xl border border-[#e6ebf3] bg-[#f8f9fb] shadow-sm transition-all duration-300 will-change-transform hover:-translate-y-1 hover:border-[#d7e0ee] hover:shadow-md sm:w-[220px]"
             >
-              <ClientCard client={client} />
+              <div className="h-full w-full overflow-hidden rounded-xl">
+                <ClientCard client={client} />
+              </div>
             </div>
           ))}
         </div>
@@ -93,7 +95,11 @@ function ClientCard({ client }: { client: ClientLogo }) {
           onError={() => setImageError(true)}
         />
       ) : (
-        <div className="text-center text-xs font-medium text-[#5b6477]">{client.name}</div>
+        <div className="px-3 text-center">
+          <span className="font-[family-name:var(--font-display)] text-[15px] font-bold uppercase tracking-[0.04em] text-[#1e3a5f]">
+            {client.name}
+          </span>
+        </div>
       )}
     </div>
   );
