@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Tell us what you need to build. Get a tailored plan - scope, timeline and indicative pricing - within one business day.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

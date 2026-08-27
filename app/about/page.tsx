@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Novexa Global is a leading provider of Branding, Printing, Retail Branding, POSM manufacturing, Corporate Gifting and Event & Campaign Activation solutions across India.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

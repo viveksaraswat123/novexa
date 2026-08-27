@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Industries",
   description:
     "Sector-specific branding, POSM and activation experience across media, BFSI, consumer durables, fintech, agriculture and retail - each with its own rollout playbook.",
+  alternates: { canonical: "/industries" },
 };
 
 export default function IndustriesPage() {

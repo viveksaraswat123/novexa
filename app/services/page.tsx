@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Services",
   description:
     "POSM solutions, printing & packaging, retail branding, custom display units, influencer marketing, event activations, brand partnerships, social strategy, online reputation management and corporate gifting - one accountable partner across the whole build.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {

@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Blog",
   description:
     "Practical guidance on POSM, retail branding, printing, corporate gifting and event activations from the Novexa Global team.",
+  alternates: { canonical: "/blog" },
 };
 
 function formatDate(date: string) {

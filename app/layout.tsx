@@ -36,15 +36,39 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Novexa Global", description: "Executing ideas. Expanding brands." },
   robots: { index: true, follow: true },
   alternates: { canonical: SITE },
+  // Add the Google Search Console verification code here once available:
+  // verification: { google: "your-verification-code" },
 };
 
 const orgJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "LocalBusiness"],
   name: "Novexa Global Pvt Ltd",
+  alternateName: "Novexa Global",
   url: SITE,
+  logo: `${SITE}/novexa-logo.png`,
+  image: `${SITE}/novexa-logo.png`,
   description: "Branding, printing, POSM manufacturing, corporate gifting and event activation solutions across India.",
   areaServed: "India",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "B-321, Plot No-4, Logix Technova, Sector-132",
+    addressLocality: "Noida",
+    addressRegion: "Uttar Pradesh",
+    postalCode: "201304",
+    addressCountry: "IN",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+91-9818747929",
+    email: "marketing@novexa-global.in",
+    contactType: "sales",
+    areaServed: "IN",
+  },
+  sameAs: [
+    "https://www.facebook.com/share/1DFHcaNn6L/",
+    "https://www.instagram.com/novexa.global2021",
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
